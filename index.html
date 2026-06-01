@@ -17,9 +17,30 @@
   --text:#d6dde4;--text2:#8fa0af;--text3:#5a6e7a;
   --wire-wall:#d4834a;--wire-ceil:#5a9ec4;
   --font:'Inter','Segoe UI',sans-serif;
+  --canvas-bg:#1a1f28;
 }
-html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);overflow:hidden}
-
+/* ── LIGHT MODE ── */
+html[data-theme='light']{
+  --bg:#f0f2f5;--bg2:#e8eaed;--bg3:#ffffff;--bg4:#dde0e6;
+  --surface:#d4d8df;--surface2:#c8cdd6;--border:#c0c5cf;--border2:#a8b0bc;
+  --accent:#3a7a96;--accent2:#6b5e50;--accent3:#4a9e6a;
+  --green:#3a8a50;--yellow:#a8860c;--red:#b03030;--orange:#a05020;
+  --text:#1a2028;--text2:#4a5a6a;--text3:#7a8a9a;
+  --wire-wall:#b06030;--wire-ceil:#3a7a9a;
+  --canvas-bg:#e8ecf0;
+}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);overflow:hidden;transition:background .25s,color .25s}
+ 
+/* theme toggle button */
+#theme-toggle{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text2);padding:5px 10px;border-radius:6px;cursor:pointer;
+  font-size:.78em;font-weight:600;transition:.15s;display:flex;align-items:center;gap:5px;
+  user-select:none;
+}
+#theme-toggle:hover{background:var(--surface2);color:var(--text)}
+.theme-icon{font-size:1em;transition:.3s}
+ 
 /* ═══════════════════════════════════════════════════
    LANDING PAGE
 ═══════════════════════════════════════════════════ */
@@ -28,14 +49,14 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 @keyframes drift{0%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(18px,-12px) rotate(2deg)}66%{transform:translate(-12px,8px) rotate(-1.5deg)}100%{transform:translate(0,0) rotate(0deg)}}
 @keyframes scanline{0%{top:-20%}100%{top:110%}}
 @keyframes blink{0%,80%,100%{opacity:1}40%{opacity:0}}
-
+ 
 #landing{
   position:fixed;inset:0;z-index:9999;
   background:#0c1018;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   overflow-y:auto;padding:0 0 60px;overflow-x:hidden;
 }
-
+ 
 /* ── Hero ── */
 .land-hero{
   width:100%;min-height:100vh;display:flex;flex-direction:column;
@@ -62,7 +83,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .orb3{width:180px;height:180px;background:rgba(201,168,76,.07);bottom:20%;left:35%;animation-delay:-11s}
 /* scan line */
 .land-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(91,143,168,.4),transparent);animation:scanline 8s linear infinite;pointer-events:none}
-
+ 
 .land-badge{
   display:inline-flex;align-items:center;gap:6px;
   background:rgba(106,170,122,.08);border:1px solid rgba(106,170,122,.2);
@@ -71,7 +92,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   animation:fadeUp .6s ease both;animation-delay:.1s;
 }
 .land-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s ease infinite}
-
+ 
 .land-logo{
   font-size:clamp(2.4em,6vw,3.8em);font-weight:900;letter-spacing:-2px;
   color:var(--text);margin-bottom:14px;text-align:center;line-height:1;
@@ -88,7 +109,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   animation:fadeUp .6s ease both;animation-delay:.3s;
 }
 .land-tagline strong{color:var(--text)}
-
+ 
 .land-actions{
   display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;
   animation:fadeUp .6s ease both;animation-delay:.4s;
@@ -117,7 +138,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   font-size:.72em;color:var(--text3);
   animation:fadeUp .6s ease both;animation-delay:.5s;
 }
-
+ 
 /* ── Stat strip ── */
 .land-stats{
   display:flex;gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
@@ -130,13 +151,13 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .land-stat:last-child{border-right:none}
 .land-stat .sv{font-size:1.8em;font-weight:800;color:var(--text);letter-spacing:-1px}
 .land-stat .sl{font-size:.72em;color:var(--text3);margin-top:2px;letter-spacing:.3px}
-
+ 
 /* ── Section title ── */
 .land-section{width:100%;max-width:900px;margin:0 auto;padding:0 24px}
 .land-sec-label{font-size:.68em;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .land-sec-title{font-size:clamp(1.4em,3vw,2em);font-weight:800;letter-spacing:-.5px;color:var(--text);margin-bottom:8px}
 .land-sec-sub{font-size:.88em;color:var(--text2);line-height:1.6;margin-bottom:40px;max-width:480px}
-
+ 
 /* ── Feature cards ── */
 .land-features{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
@@ -158,7 +179,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 }
 .feat-tag.free{background:rgba(106,170,122,.12);color:var(--green);border:1px solid rgba(106,170,122,.2)}
 .feat-tag.pro{background:rgba(91,143,168,.12);color:var(--accent);border:1px solid rgba(91,143,168,.2)}
-
+ 
 /* ── Compare table ── */
 .land-compare-wrap{width:100%;max-width:900px;margin:0 auto 72px;padding:0 24px}
 .compare-header{
@@ -206,7 +227,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .chk{color:var(--green);font-size:1em;font-weight:700}
 .lck{color:var(--text3);font-size:.9em}
 .lck-label{color:var(--text3);font-size:.72em;background:var(--bg4);padding:1px 6px;border-radius:4px;border:1px solid var(--border)}
-
+ 
 /* ── Testimonial / quote strip ── */
 .land-quotes{
   width:100%;max-width:900px;margin:0 auto 72px;padding:0 24px;
@@ -217,7 +238,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 }
 .land-quote p{font-size:.8em;color:var(--text2);line-height:1.6;margin-bottom:12px;font-style:italic}
 .land-quote .qa{font-size:.72em;color:var(--text3);font-weight:600}
-
+ 
 /* ── Footer strip ── */
 .land-footer{
   width:100%;border-top:1px solid var(--border);padding:24px;
@@ -225,7 +246,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   gap:16px;font-size:.72em;color:var(--text3);text-align:center;
 }
 .land-footer span{display:flex;align-items:center;gap:5px}
-
+ 
 /* ── CTA bottom ── */
 .land-cta-bottom{
   width:100%;background:linear-gradient(135deg,rgba(91,143,168,.08),rgba(143,184,154,.06));
@@ -234,7 +255,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 }
 .land-cta-bottom h2{font-size:1.6em;font-weight:800;color:var(--text);margin-bottom:8px}
 .land-cta-bottom p{font-size:.88em;color:var(--text2);margin-bottom:24px}
-
+ 
 /* ═══════════════════════════════════════════════════
    AUTH PAGE (LOGIN + REGISTER)
 ═══════════════════════════════════════════════════ */
@@ -333,7 +354,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   font-size:1.1em;cursor:pointer;padding:4px;line-height:1;
 }
 #quick-resume-banner .qr-dismiss:hover{color:var(--text)}
-
+ 
   display:none;
   background:var(--bg4);border:1px solid var(--border2);border-radius:10px;
   padding:12px 14px;margin-bottom:16px;cursor:pointer;transition:.15s;
@@ -366,13 +387,13 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .acc-name{font-size:.83em;font-weight:600;color:var(--text)}
 .acc-email{font-size:.7em;color:var(--text3)}
 .acc-arr{color:var(--text3);font-size:.9em}
-
+ 
 /* ═══════════════════════════════════════════════════
    APP SHELL
 ═══════════════════════════════════════════════════ */
 #app{height:100%;display:flex;flex-direction:column;display:none}
 #app.show{display:flex}
-
+ 
 /* ── Top Bar ── */
 #topbar{
   height:48px;background:var(--bg2);border-bottom:1px solid var(--border);
@@ -389,7 +410,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   box-shadow:0 0 6px rgba(201,168,76,.8);animation:pulse 2s ease infinite;
 }
 .topbar-logo.has-unsaved .unsaved-dot{display:block}
-
+ 
 /* Exit / unsaved modal */
 #exit-modal .modal-box{max-width:420px}
 #exit-modal .exit-preview{
@@ -434,10 +455,10 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .layer-toggle{display:flex;gap:4px;align-items:center;background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:3px}
 .layer-btn{padding:3px 9px;border-radius:4px;font-size:.72em;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text3);transition:.15s}
 .layer-btn.active{background:var(--surface2);color:var(--text)}
-
+ 
 /* ── Main layout ── */
 #main{flex:1;display:flex;overflow:hidden}
-
+ 
 /* ── Left Sidebar ── */
 #sidebar{
   width:220px;background:var(--bg2);border-right:1px solid var(--border);
@@ -457,17 +478,17 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .tool-btn .ti{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
 .tool-btn .tname{flex:1}
 .tool-btn .tkey{font-size:.65em;color:var(--text3);background:var(--bg4);padding:1px 4px;border-radius:3px}
-
+ 
 /* wire color mini palette in sidebar */
 .wire-pal{display:flex;flex-wrap:wrap;gap:5px;padding:6px}
 .w-sw{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.12s}
 .w-sw:hover{transform:scale(1.2)}
 .w-sw.sel{border-color:#fff;transform:scale(1.2)}
-
+ 
 /* ── Canvas area ── */
 #canvas-area{flex:1;position:relative;overflow:hidden;background:var(--bg)}
 #appCanvas{display:block;cursor:crosshair}
-
+ 
 /* layer indicator */
 #layer-indicator{
   position:absolute;top:12px;left:50%;transform:translateX(-50%);
@@ -478,7 +499,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 #layer-indicator.wall{color:var(--wire-wall);border-color:var(--wire-wall)}
 #layer-indicator.ceil{color:var(--wire-ceil);border-color:var(--wire-ceil)}
 #layer-indicator.all{color:var(--text2)}
-
+ 
 /* ── Right panel ── */
 #rpanel{
   width:260px;background:var(--bg2);border-left:1px solid var(--border);
@@ -502,7 +523,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .ct-info{flex:1}
 .ct-name{font-weight:600;color:var(--text)}
 .ct-spec{color:var(--text3);font-size:.88em}
-
+ 
 /* Cable reference cards in right panel */
 .cable-ref-card{
   background:var(--bg4);border:1px solid var(--border);border-radius:8px;
@@ -534,7 +555,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
   background:rgba(255,61,0,.08);border-left:2px solid var(--red);
   color:#ff8a65;font-size:.95em;line-height:1.5;
 }
-
+ 
 /* ── Status bar ── */
 #statusbar{
   height:26px;background:var(--bg2);border-top:1px solid var(--border);
@@ -543,7 +564,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 }
 #status-msg{color:var(--accent);font-weight:600}
 .sb-stat{color:var(--text3)}
-
+ 
 /* ═══════════════════════════════════════════════════
    MODALS
 ═══════════════════════════════════════════════════ */
@@ -560,7 +581,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .modal-box h2{font-size:1.1em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text2);font-size:1.4em;cursor:pointer;line-height:1}
 .modal-close:hover{color:#fff}
-
+ 
 /* test result styles */
 .tr-ok   {color:var(--green);display:flex;gap:6px;padding:4px 0}
 .tr-warn {color:var(--yellow);display:flex;gap:6px;padding:4px 0}
@@ -570,7 +591,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .spinner{text-align:center;padding:30px;color:var(--accent2)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin-icon{display:inline-block;font-size:2em;animation:spin 1s linear infinite}
-
+ 
 /* breaker modal */
 #breaker-modal .bk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .bk-slot{
@@ -588,18 +609,18 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .bk-count-ctrl{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .bk-count-ctrl button{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:5px;width:28px;height:28px;cursor:pointer;font-size:1em}
 .bk-count-ctrl span{font-size:.85em;color:var(--text2);min-width:80px}
-
+ 
 /* 3D view */
 #view3d-modal .canvas3d{width:100%;height:400px;border-radius:8px;background:#111;border:1px solid var(--border)}
 #view3d-canvas{width:100%;height:400px;border-radius:8px;background:#0a0a1a}
-
+ 
 /* tutorial */
 .tut-steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .tut-step{display:flex;gap:12px;padding:12px;background:var(--bg4);border-radius:8px;border-left:3px solid var(--accent)}
 .tut-step .step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0}
 .tut-step .step-body h4{font-size:.85em;color:var(--accent);margin-bottom:3px}
 .tut-step .step-body p{font-size:.78em;color:var(--text2);line-height:1.5}
-
+ 
 /* cable info popover */
 #cable-info-pop{
   position:fixed;display:none;z-index:400;
@@ -612,7 +633,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 #cable-info-pop .ci-key{color:var(--text3)}
 #cable-info-pop .ci-val{color:var(--text);font-weight:600}
 #cable-info-pop .ci-desc{margin-top:6px;color:var(--text2);line-height:1.5}
-
+ 
 /* recolor popup */
 #recolor-popup{
   display:none;position:fixed;z-index:600;
@@ -623,15 +644,15 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 #recolor-popup .rp-swatches{display:flex;flex-wrap:wrap;gap:6px}
 .rp-swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.12s}
 .rp-swatch:hover{transform:scale(1.25);border-color:#fff}
-
+ 
 /* scrollbar */
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
-
+ 
 /* tooltip */
 [title]{cursor:pointer}
-
+ 
 /* cable type selector highlight */
 .active-cable-swatch{outline:2px solid #fff;outline-offset:2px}
 /* guest banner */
@@ -643,7 +664,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 #guest-banner a{color:var(--accent);cursor:pointer;text-decoration:underline;font-weight:600}
 .locked-btn{opacity:.45;position:relative}
 .locked-btn::after{content:'🔒';position:absolute;top:-4px;right:-4px;font-size:.6em}
-
+ 
 /* upgrade modal */
 #upgrade-modal .modal-box{max-width:420px;text-align:center}
 #upgrade-modal h2{justify-content:center}
@@ -656,7 +677,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 }
 .btn-upgrade:hover{background:#4a7e97}
 .btn-upgrade.secondary{background:var(--surface2);color:var(--text2)}
-
+ 
 /* room builder panel */
 #room-builder{
   display:none;position:fixed;inset:0;z-index:300;
@@ -711,14 +732,14 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .rb-prop-row input[type=range]{width:90px;accent-color:var(--accent)}
 .rb-prop-row input[type=color]{width:32px;height:22px;border:1px solid var(--border);border-radius:3px;cursor:pointer}
 .rb-prop-row span{color:var(--text);font-weight:600;min-width:30px;text-align:right}
-
+ 
 </style>
 </head>
 <body>
-
+ 
 <!-- ═══ LANDING ═══ -->
 <div id="landing">
-
+ 
   <!-- Quick-resume floating banner (shown when session exists) -->
   <div id="quick-resume-banner">
     <div class="qr-avatar" id="qr-avatar">?</div>
@@ -729,7 +750,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <button class="qr-enter" onclick="resumeSession()">Pokračovať →</button>
     <button class="qr-dismiss" onclick="dismissResume()" title="Zavrieť">×</button>
   </div>
-
+ 
   <!-- ── HERO ── -->
   <div class="land-hero">
     <div class="land-hero-bg"></div>
@@ -738,9 +759,9 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div class="orb orb2"></div>
     <div class="orb orb3"></div>
     <div class="land-scan"></div>
-
+ 
     <div class="land-badge">🔒 Žiadne dáta na server — 100% lokálne v prehliadači</div>
-
+ 
     <div class="land-logo">
       <span class="logo-bolt">⚡</span><span class="logo-accent">Elektro</span>Profi <span style="font-weight:400;color:var(--text2)">SK</span>
     </div>
@@ -748,7 +769,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       Profesionálny simulátor elektrickej inštalácie pre <strong>bytových elektrikárov aj študentov</strong>.<br>
       STN normy · Typy káblov · AI kontrola zapojenia · 2D/3D náhľad
     </div>
-
+ 
     <div class="land-actions">
       <button class="btn-land-cta" onclick="showAuth('register')">Vytvoriť účet zadarmo →</button>
       <button class="btn-land-login" onclick="showAuth('login')">Prihlásiť sa</button>
@@ -756,7 +777,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     </div>
     <div class="land-hero-note">Bezplatná registrácia · Žiadna kreditná karta · Dáta ostávajú u teba</div>
   </div>
-
+ 
   <!-- ── STAT STRIP ── -->
   <div class="land-stats">
     <div class="land-stat"><div class="sv">8+</div><div class="sl">TYPOV KÁBLOV STN</div></div>
@@ -764,7 +785,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div class="land-stat"><div class="sv">2D/3D</div><div class="sl">NÁHĽAD MIESTNOSTI</div></div>
     <div class="land-stat"><div class="sv">100%</div><div class="sl">LOKÁLNE · BEZ SERVERA</div></div>
   </div>
-
+ 
   <!-- ── FEATURES ── -->
   <div class="land-section">
     <div class="land-sec-label">Čo v tom nájdeš</div>
@@ -823,7 +844,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       </div>
     </div>
   </div>
-
+ 
   <!-- ── COMPARE TABLE ── -->
   <div class="land-compare-wrap">
     <div class="compare-header">
@@ -853,19 +874,19 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
           <tr><td>Kreslenie miestností 2D + 3D editor</td><td class="col-guest"><span class="chk">✓</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Referencia káblov STN (8 typov)</td><td class="col-guest"><span class="chk">✓</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Tutorial a nápoveda</td><td class="col-guest"><span class="chk">✓</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
-
+ 
           <tr class="cat-row"><td colspan="3">Pokročilé funkcie</td></tr>
           <tr><td>História ťahov (Späť / Ctrl+Z)</td><td class="col-guest"><span class="lck-label">🔒 len 0 krokov</span></td><td class="col-pro"><span class="chk">✓ 60 krokov</span></td></tr>
           <tr><td>Uložiť projekt (.elektro súbor)</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Načítať / pokračovať v projekte</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Isticová skrinka (konfigurácia)</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Vrstvy Stena / Strop oddelene</td><td class="col-guest"><span class="lck-label">🔒 len zobrazenie</span></td><td class="col-pro"><span class="chk">✓ plné</span></td></tr>
-
+ 
           <tr class="cat-row"><td colspan="3">AI funkcie</td></tr>
           <tr><td>AI testovanie celého zapojenia</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>AI popis každého kábla v schéme</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Detekcia chýb podľa STN noriem</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
-
+ 
           <tr class="cat-row"><td colspan="3">Vizualizácia</td></tr>
           <tr><td>3D náhľad káblovej inštalácie</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
           <tr><td>Interaktívna rotácia a zoom v 3D</td><td class="col-guest"><span class="lck">—</span></td><td class="col-pro"><span class="chk">✓</span></td></tr>
@@ -874,7 +895,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       </table>
     </div>
   </div>
-
+ 
   <!-- ── QUOTES ── -->
   <div class="land-section" style="margin-bottom:24px">
     <div class="land-sec-label">Prečo ElektroProfi</div>
@@ -894,7 +915,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       <div class="qa">— Jozef P., SZČO elektrikár</div>
     </div>
   </div>
-
+ 
   <!-- ── BOTTOM CTA ── -->
   <div class="land-cta-bottom">
     <h2>Začni zadarmo ešte dnes</h2>
@@ -904,7 +925,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       <button class="btn-land-ghost" style="color:var(--text2)" onclick="enterApp('Hosť','')">Skúsiť bez registrácie</button>
     </div>
   </div>
-
+ 
   <!-- ── FOOTER ── -->
   <div class="land-footer">
     <span>⚡ ElektroProfi SK</span>
@@ -913,9 +934,9 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <span>⚠️ Vzdelávací nástroj — nie náhrada certifikovaného elektrikára</span>
     <span style="cursor:pointer;text-decoration:underline;color:var(--text3)" onclick="resetAllSessions()" title="Vymaže uložené prihlásenie z tohto prehliadača">🔄 Resetovať prihlásenie</span>
   </div>
-
+ 
 </div>
-
+ 
 <!-- ═══ AUTH PAGE (LOGIN + REGISTER) ═══ -->
 <div id="auth-page">
   <div class="auth-card">
@@ -923,12 +944,12 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       <button class="auth-tab active" id="tab-login"    onclick="switchAuthTab('login')">🔐 Prihlásenie</button>
       <button class="auth-tab"        id="tab-register" onclick="switchAuthTab('register')">📝 Registrácia</button>
     </div>
-
+ 
     <!-- LOGIN -->
     <div class="auth-body" id="auth-login-body">
       <div class="auth-logo">⚡ ElektroProfi</div>
       <div class="auth-sub">Prihlás sa do svojho účtu</div>
-
+ 
       <!-- Quick login card (shown when remembered account exists) -->
       <div class="ql-hint" id="ql-hint">Naposledy prihlásený ako:</div>
       <div class="quick-login-card" id="quick-login-card" onclick="quickLogin()">
@@ -939,10 +960,10 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
         </div>
         <div class="ql-arrow">→</div>
       </div>
-
+ 
       <!-- All saved accounts (if multiple) -->
       <div class="accounts-list" id="accounts-list"></div>
-
+ 
       <!-- Manual form -->
       <div id="login-manual-form">
         <div class="form-group">
@@ -961,7 +982,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
           <span class="forgot-link" onclick="showForgotHelp()">Zabudol som heslo?</span>
         </div>
       </div>
-
+ 
       <div class="auth-msg" id="l-msg"></div>
       <button class="btn-auth" onclick="doLogin()">Prihlásiť sa</button>
       <div class="auth-divider">alebo</div>
@@ -970,7 +991,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
       </button>
       <button class="auth-back" onclick="showLanding()">← Späť na úvod</button>
     </div>
-
+ 
     <!-- REGISTER -->
     <div class="auth-body" id="auth-register-body" style="display:none">
       <div class="auth-logo">⚡ ElektroProfi</div>
@@ -1003,10 +1024,10 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     </div>
   </div>
 </div>
-
+ 
 <!-- ═══ APP ═══ -->
 <div id="app">
-
+ 
   <!-- Top bar -->
   <div id="topbar">
     <div class="topbar-logo" id="topbar-logo" onclick="logoClick()" title="Späť na úvod">⚡ ElektroProfi<span class="unsaved-dot"></span></div>
@@ -1031,12 +1052,16 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div class="topbar-sep"></div>
     <label class="tb-btn" style="cursor:pointer" title="Nahraj pôdorys">🗺️ Pôdorys<input type="file" id="imageLoader" accept="image/*" style="display:none" onchange="loadBg(event)"></label>
     <div class="topbar-user">
+      <button id="theme-toggle" onclick="toggleTheme()" title="Prepnúť svetlý/tmavý režim">
+        <span class="theme-icon" id="theme-icon">🌙</span> <span id="theme-label">Tmavý</span>
+      </button>
+      <div class="topbar-sep" style="margin:0 2px"></div>
       <div class="user-avatar" id="user-avatar">?</div>
       <span id="user-name-disp">Hosť</span>
       <button class="tb-btn danger" onclick="doLogout()" style="margin-left:4px">Odhlásiť</button>
     </div>
   </div>
-
+ 
   <!-- Guest banner -->
   <div id="guest-banner">
     <span>👁 Hosťovský režim — niektoré funkcie sú uzamknuté.</span>
@@ -1044,13 +1069,13 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <span>·</span>
     <a onclick="showAuth('login')">Prihlásiť sa</a>
   </div>
-
+ 
   <!-- Main -->
   <div id="main">
-
+ 
     <!-- Sidebar -->
     <div id="sidebar">
-
+ 
       <!-- Components -->
       <div class="sidebar-section">
         <div class="sidebar-title">Rozvádzač</div>
@@ -1061,69 +1086,185 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
           </button>
         </div>
       </div>
-
+ 
+      <!-- ZÁSUVKY -->
       <div class="sidebar-section">
-        <div class="sidebar-title">Zásuvky</div>
+        <div class="sidebar-title">Zásuvky 230V</div>
         <div class="tool-group">
-          <button class="tool-btn" onclick="setTool('socket_1')" id="btn-socket_1" title="Jednodutinová zásuvka 230V">
+          <button class="tool-btn" onclick="setTool('socket_1')" id="btn-socket_1" title="Štandardná jednonásobná zásuvka 230V/10A">
             <div class="ti" style="background:#0a1f3a;color:#3498db">⊙</div>
-            <span class="tname">Zásuvka 1x</span>
+            <span class="tname">Zásuvka 1× 10A</span>
           </button>
-          <button class="tool-btn" onclick="setTool('socket_2')" id="btn-socket_2" title="Dvojdutinová zásuvka 230V">
+          <button class="tool-btn" onclick="setTool('socket_2')" id="btn-socket_2" title="Dvojnásobná zásuvka 230V">
             <div class="ti" style="background:#0a1f3a;color:#3498db">⊙⊙</div>
-            <span class="tname">Zásuvka 2x</span>
+            <span class="tname">Zásuvka 2× 10A</span>
           </button>
-          <button class="tool-btn" onclick="setTool('socket_schuko')" id="btn-socket_schuko" title="Schuko zásuvka 16A">
+          <button class="tool-btn" onclick="setTool('socket_schuko')" id="btn-socket_schuko" title="Schuko zásuvka 16A s ochranným kontaktom — pre výkonné spotrebiče">
             <div class="ti" style="background:#0a2a2a;color:#00bcd4">◎</div>
             <span class="tname">Schuko 16A</span>
           </button>
-          <button class="tool-btn" onclick="setTool('socket_3ph')" id="btn-socket_3ph" title="Trojfázová zásuvka 400V">
-            <div class="ti" style="background:#2a0a0a;color:#e74c3c">⚡</div>
-            <span class="tname">400V 3-fázy</span>
+          <button class="tool-btn" onclick="setTool('socket_usb')" id="btn-socket_usb" title="Zásuvka s USB nabíjaním (USB-A + USB-C)">
+            <div class="ti" style="background:#0a1a3a;color:#5b8fa8">⊙U</div>
+            <span class="tname">Zásuvka + USB</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('socket_floor')" id="btn-socket_floor" title="Podlahová zásuvka — zapustená do podlahy">
+            <div class="ti" style="background:#1a1a0a;color:#c9a84c">⊟</div>
+            <span class="tname">Podlahová</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('socket_outdoor')" id="btn-socket_outdoor" title="Vonkajšia zásuvka IP44/IP65 — odolná voči vode">
+            <div class="ti" style="background:#0a2a0a;color:#6aaa7a">⊙▲</div>
+            <span class="tname">Vonkajšia IP44</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('socket_tv')" id="btn-socket_tv" title="Anténna TV zásuvka — koaxiál">
+            <div class="ti" style="background:#1a0a2a;color:#9b59b6">TV</div>
+            <span class="tname">TV Anténa</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('socket_rj45')" id="btn-socket_rj45" title="Dátová zásuvka RJ45 — LAN sieť">
+            <div class="ti" style="background:#0a1a1a;color:#00bcd4">LAN</div>
+            <span class="tname">RJ45 LAN</span>
           </button>
         </div>
       </div>
-
+ 
+      <!-- SILNOPRÚD -->
       <div class="sidebar-section">
-        <div class="sidebar-title">Svetlá & Ventilácia</div>
+        <div class="sidebar-title">Silnoprúd & Špeciál</div>
         <div class="tool-group">
-          <button class="tool-btn" onclick="setTool('light')" id="btn-light">
-            <div class="ti" style="background:#2a2a00;color:#f1c40f">💡</div>
-            <span class="tname">Svetlo</span><span class="tkey">L</span>
+          <button class="tool-btn" onclick="setTool('socket_3ph')" id="btn-socket_3ph" title="Trojfázová zásuvka 400V/16A — sporáky, tepelné čerpadlá">
+            <div class="ti" style="background:#2a0a0a;color:#c05050">3φ</div>
+            <span class="tname">400V 3-fázy 16A</span>
           </button>
-          <button class="tool-btn" onclick="setTool('light_spot')" id="btn-light_spot" title="Bodové svietidlo">
+          <button class="tool-btn" onclick="setTool('socket_3ph32')" id="btn-socket_3ph32" title="Trojfázová zásuvka 400V/32A — nabíjačky EV, priemysel">
+            <div class="ti" style="background:#2a0a0a;color:#e74c3c">3φ32</div>
+            <span class="tname">400V 3-fázy 32A</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('socket_ev')" id="btn-socket_ev" title="Nabíjačka elektromobilov — Wallbox / Type 2">
+            <div class="ti" style="background:#0a2a1a;color:#6aaa7a">EV</div>
+            <span class="tname">EV Wallbox</span>
+          </button>
+        </div>
+      </div>
+ 
+      <!-- SVETLÁ -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Svetlá & Svietidlá</div>
+        <div class="tool-group">
+          <button class="tool-btn" onclick="setTool('light')" id="btn-light" title="Všeobecný svetelný vývod — lustry, svietidlá">
+            <div class="ti" style="background:#2a2a00;color:#f1c40f">✦</div>
+            <span class="tname">Svetelný vývod</span><span class="tkey">L</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('light_spot')" id="btn-light_spot" title="Bodové svietidlo / downlight — zapustené do stropu">
             <div class="ti" style="background:#2a2a00;color:#ffd600">●</div>
             <span class="tname">Spot / Downlight</span>
           </button>
-          <button class="tool-btn" onclick="setTool('fan')" id="btn-fan" title="Ventilátor WC/kúpeľňa">
+          <button class="tool-btn" onclick="setTool('light_led_strip')" id="btn-light_led_strip" title="LED pásik — dekoratívne a priestorové osvetlenie">
+            <div class="ti" style="background:#1a1a00;color:#f1c40f">▬</div>
+            <span class="tname">LED pásik</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('light_emergency')" id="btn-light_emergency" title="Núdzové svietidlo — záložné napájanie pri výpadku">
+            <div class="ti" style="background:#2a0a00;color:#c07840">🆘</div>
+            <span class="tname">Núdzové svetlo</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('light_outdoor')" id="btn-light_outdoor" title="Vonkajšie svietidlo — fasáda, záhrada">
+            <div class="ti" style="background:#1a1a0a;color:#c9a84c">☀</div>
+            <span class="tname">Vonkajšie svetlo</span>
+          </button>
+        </div>
+      </div>
+ 
+      <!-- VENTILÁCIA & KÚRENIE -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Ventilácia & Kúrenie</div>
+        <div class="tool-group">
+          <button class="tool-btn" onclick="setTool('fan')" id="btn-fan" title="Ventilátor WC/kúpeľňa — povinný v miestnostiach bez okna">
             <div class="ti" style="background:#0a2a1a;color:#1abc9c">🌀</div>
             <span class="tname">Ventilátor WC</span>
           </button>
+          <button class="tool-btn" onclick="setTool('heating_floor')" id="btn-heating_floor" title="Elektrické podlahové kurenie — termostat + topná rohož">
+            <div class="ti" style="background:#2a1a0a;color:#c07840">⟿</div>
+            <span class="tname">Podlah. kúrenie</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('heating_ir')" id="btn-heating_ir" title="Infračervený ohrievač — strop alebo stena">
+            <div class="ti" style="background:#2a1a0a;color:#c05050">IR</div>
+            <span class="tname">IR ohrievač</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('ac_unit')" id="btn-ac_unit" title="Klimatizácia (vnútorná jednotka) — split systém">
+            <div class="ti" style="background:#0a1a2a;color:#5a9ec4">❄</div>
+            <span class="tname">Klimatizácia</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('boiler')" id="btn-boiler" title="Bojler / ohrievač vody — dedikovaný okruh 25A">
+            <div class="ti" style="background:#2a0a1a;color:#e91e63">◉</div>
+            <span class="tname">Bojler</span>
+          </button>
         </div>
       </div>
-
+ 
+      <!-- VYPÍNAČE & OVLÁDANIE -->
       <div class="sidebar-section">
-        <div class="sidebar-title">Vypínače</div>
+        <div class="sidebar-title">Vypínače & Ovládanie</div>
         <div class="tool-group">
-          <button class="tool-btn" onclick="setTool('switch1')" id="btn-switch1" title="Jednopólový vypínač č.1">
-            <div class="ti" style="background:#2a0a0a;color:#e74c3c">①</div>
+          <button class="tool-btn" onclick="setTool('switch1')" id="btn-switch1" title="Jednopólový vypínač č.1 — 1 vypínač ovláda 1 svetlo">
+            <div class="ti" style="background:#2a0a0a;color:#c05050">①</div>
             <span class="tname">Vypínač č.1</span>
           </button>
-          <button class="tool-btn" onclick="setTool('switch5')" id="btn-switch5" title="Sériový vypínač č.5 – dve svetlá">
-            <div class="ti" style="background:#2a0a0a;color:#e74c3c">⑤</div>
+          <button class="tool-btn" onclick="setTool('switch5')" id="btn-switch5" title="Sériový vypínač č.5 — ovláda 2 svetlá nezávisle">
+            <div class="ti" style="background:#2a0a0a;color:#c05050">⑤</div>
             <span class="tname">Vypínač č.5</span>
           </button>
-          <button class="tool-btn" onclick="setTool('switch6')" id="btn-switch6" title="Striedavý vypínač č.6 – schodisko">
-            <div class="ti" style="background:#2a0a0a;color:#e74c3c">⑥</div>
+          <button class="tool-btn" onclick="setTool('switch6')" id="btn-switch6" title="Striedavý schodiskový vypínač č.6 — 2× pre 1 svetlo">
+            <div class="ti" style="background:#2a0a0a;color:#c05050">⑥</div>
             <span class="tname">Vypínač č.6</span>
           </button>
-          <button class="tool-btn" onclick="setTool('switch7')" id="btn-switch7" title="Krížový vypínač č.7">
-            <div class="ti" style="background:#2a0a0a;color:#e74c3c">⑦</div>
+          <button class="tool-btn" onclick="setTool('switch7')" id="btn-switch7" title="Krížový vypínač č.7 — 3 a viac miest, stred reťaze">
+            <div class="ti" style="background:#2a0a0a;color:#c05050">⑦</div>
             <span class="tname">Vypínač č.7</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('dimmer')" id="btn-dimmer" title="Stmievač (dimmer) — plynulá regulácia jasu">
+            <div class="ti" style="background:#1a1a2a;color:#9b59b6">◑</div>
+            <span class="tname">Stmievač</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('motion_sensor')" id="btn-motion_sensor" title="Pohybový senzor — automatické rozsvietenie">
+            <div class="ti" style="background:#0a2a0a;color:#6aaa7a">👁</div>
+            <span class="tname">Pohybový senzor</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('doorbell')" id="btn-doorbell" title="Zvonček / domový telefón — signálové vedenie">
+            <div class="ti" style="background:#1a1a0a;color:#c9a84c">🔔</div>
+            <span class="tname">Zvonček</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('thermostat')" id="btn-thermostat" title="Termostat — regulácia kúrenia alebo klimatizácie">
+            <div class="ti" style="background:#0a1a2a;color:#5b8fa8">🌡</div>
+            <span class="tname">Termostat</span>
           </button>
         </div>
       </div>
-
+ 
+      <!-- OCHRANA & MERANIE -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Ochrana & Meranie</div>
+        <div class="tool-group">
+          <button class="tool-btn" onclick="setTool('rcd')" id="btn-rcd" title="Prúdový chránič (RCD/FI) — ochrana pred úrazom el. prúdom">
+            <div class="ti" style="background:#2a1a0a;color:#c07840">FI</div>
+            <span class="tname">Prúdový chránič</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('surge_protector')" id="btn-surge_protector" title="Prepäťová ochrana — ochrana spotrebičov pred bleskmi">
+            <div class="ti" style="background:#2a2a0a;color:#c9a84c">⚡P</div>
+            <span class="tname">Prepäťová ochrana</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('smoke_detector')" id="btn-smoke_detector" title="Detektor dymu — požiarny senzor">
+            <div class="ti" style="background:#2a0a0a;color:#c05050">🔥</div>
+            <span class="tname">Detektor dymu</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('electric_meter')" id="btn-electric_meter" title="Elektromer / podružný merač spotreby">
+            <div class="ti" style="background:#0a1a0a;color:#6aaa7a">kWh</div>
+            <span class="tname">Elektromer</span>
+          </button>
+          <button class="tool-btn" onclick="setTool('ground_terminal')" id="btn-ground_terminal" title="Uzemnenie / ochranný vodič PE — povinné pri Schuko">
+            <div class="ti" style="background:#0a2a0a;color:#44dd44">⏚</div>
+            <span class="tname">Uzemnenie PE</span>
+          </button>
+        </div>
+      </div>
+ 
       <div class="sidebar-section">
         <div class="sidebar-title">Nástroje</div>
         <div class="tool-group">
@@ -1147,32 +1288,80 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
             <div class="ti" style="background:#2a0a0a;color:#e74c3c">✕</div>
             <span class="tname">Guma</span><span class="tkey">E</span>
           </button>
+          <button class="tool-btn" onclick="setTool('select')" id="btn-select" title="Výber — obdĺžnik výberu, Delete=vymazať">
+            <div class="ti" style="background:#1a2a1a;color:#6aaa7a">⬚</div>
+            <span class="tname">Výber</span><span class="tkey">S</span>
+          </button>
           <button class="tool-btn" onclick="undoLast()">
             <div class="ti" style="background:#1a1a00;color:#f39c12">↩</div>
             <span class="tname">Späť</span><span class="tkey">Z</span>
           </button>
         </div>
       </div>
-
+ 
       <!-- Cable type -->
       <div class="sidebar-section">
         <div class="sidebar-title">Typ kábla</div>
         <div id="cable-type-list" class="cable-type-list"></div>
       </div>
-
+ 
       <!-- Wire color -->
       <div class="sidebar-section">
-        <div class="sidebar-title">Farba vodiča</div>
+        <div class="sidebar-title">Farba vodiča (STN)</div>
         <div class="wire-pal" id="wire-pal"></div>
       </div>
+ 
+      <!-- Cable style -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Štýl kábla</div>
+        <div style="padding:6px 4px;display:flex;flex-direction:column;gap:7px;font-size:.75em">
+          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--text2)">
+            <label>Hrúbka</label>
+            <div style="display:flex;align-items:center;gap:4px">
+              <input type="range" id="cable-width-slider" min="1" max="8" value="3" step="0.5"
+                style="width:70px;accent-color:var(--accent)"
+                oninput="selectedCableWidth=parseFloat(this.value);document.getElementById('cable-width-val').textContent=this.value+'px'">
+              <span id="cable-width-val" style="color:var(--text);min-width:28px">3px</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--text2)">
+            <label>Glow efekt</label>
+            <input type="checkbox" id="cable-glow-chk" checked style="accent-color:var(--accent);width:15px;height:15px"
+              onchange="selectedCableGlow=this.checked">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--text2)">
+            <label>Prerušovaný</label>
+            <input type="checkbox" id="cable-dash-chk" style="accent-color:var(--accent);width:15px;height:15px"
+              onchange="selectedCableDash=this.checked">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--text2)">
+            <label>Zaoblené rohy</label>
+            <input type="checkbox" id="cable-round-chk" checked style="accent-color:var(--accent);width:15px;height:15px"
+              onchange="selectedCableRound=this.checked">
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Zoom controls -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Zobrazenie</div>
+        <div style="padding:6px 4px;display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;gap:4px">
+            <button onclick="zoomBy(1.25)" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:5px;cursor:pointer;font-size:.8em">＋ Priblíž</button>
+            <button onclick="zoomBy(0.8)"  style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:5px;cursor:pointer;font-size:.8em">－ Vzdialiť</button>
+          </div>
+          <button onclick="resetVP()" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text2);border-radius:5px;padding:5px;cursor:pointer;font-size:.75em">⊡ Reset pohľadu</button>
+          <button onclick="fitAll()"  style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text2);border-radius:5px;padding:5px;cursor:pointer;font-size:.75em">⊞ Prispôsobiť všetko</button>
+        </div>
+      </div>
     </div>
-
+ 
     <!-- Canvas -->
     <div id="canvas-area">
       <canvas id="appCanvas"></canvas>
       <div id="layer-indicator" class="all">VRSTVA: VŠETKO</div>
     </div>
-
+ 
     <!-- Right panel -->
     <div id="rpanel">
       <div class="rp-section">
@@ -1197,20 +1386,22 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
         <div id="legend-box" style="font-size:.73em;color:var(--text2);line-height:1.9"></div>
       </div>
     </div>
-
+ 
   </div><!-- /main -->
-
+ 
   <!-- Status bar -->
   <div id="statusbar">
     <span id="status-msg">Vyber nástroj zo sidebaru.</span>
     <span class="sb-stat" id="sb-coords">x:0 y:0</span>
+    <span class="sb-stat" id="sb-zoom">100%</span>
     <span class="sb-stat" id="sb-layer">Vrstva: Všetko</span>
+    <span class="sb-stat" style="margin-left:auto;color:var(--text3);font-size:.68em">Scroll=zoom · Space+ťahaj=pohyb · ESC=zruš kábel · Backspace=zruš lom · Del=vymaž výber</span>
   </div>
-
+ 
 </div><!-- /app -->
-
+ 
 <!-- ═══ MODALS ═══ -->
-
+ 
 <!-- Test modal -->
 <div class="modal-overlay" id="test-modal">
   <div class="modal-box" style="max-width:680px">
@@ -1220,7 +1411,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div id="test-content" style="font-size:.82em;line-height:1.7"></div>
   </div>
 </div>
-
+ 
 <!-- Cable info modal -->
 <div class="modal-overlay" id="cableinfo-modal">
   <div class="modal-box">
@@ -1230,7 +1421,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div id="cableinfo-content" style="font-size:.82em;line-height:1.8"></div>
   </div>
 </div>
-
+ 
 <!-- 3D modal -->
 <div class="modal-overlay" id="view3d-modal">
   <div class="modal-box" style="max-width:800px">
@@ -1240,7 +1431,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div style="font-size:.72em;color:var(--text3);margin-top:8px;text-align:center">Ťahaj na rotáciu • Scroll na zoom • Modrá = strop, Oranžová = stena</div>
   </div>
 </div>
-
+ 
 <!-- Breaker modal -->
 <div class="modal-overlay" id="breaker-modal">
   <div class="modal-box" id="breaker-modal-box">
@@ -1254,7 +1445,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div class="bk-grid" id="bk-grid"></div>
   </div>
 </div>
-
+ 
 <!-- Tutorial modal -->
 <div class="modal-overlay" id="tutorial-modal">
   <div class="modal-box" style="max-width:640px">
@@ -1272,7 +1463,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     </div>
   </div>
 </div>
-
+ 
 <!-- Upgrade modal -->
 <div class="modal-overlay" id="upgrade-modal">
   <div class="modal-box" style="max-width:460px;text-align:center">
@@ -1295,7 +1486,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     </div>
   </div>
 </div>
-
+ 
 <!-- Room Builder Panel -->
 <div id="room-builder">
   <div id="rb-topbar">
@@ -1336,7 +1527,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     </div>
   </div>
 </div>
-
+ 
 <!-- Exit modal — unsaved changes -->
 <div class="modal-overlay" id="exit-modal">
   <div class="modal-box" id="exit-modal-box">
@@ -1354,16 +1545,16 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     </div>
   </div>
 </div>
-
+ 
 <!-- Recolor popup -->
 <div id="recolor-popup">
   <div class="rp-title">Farba vodiča</div>
   <div class="rp-swatches" id="rp-swatches"></div>
 </div>
-
+ 
 <!-- Cable hover info -->
 <div id="cable-info-pop"></div>
-
+ 
 <script>
 // ═══════════════════════════════════════════════════
 //  DATA & STATE
@@ -1372,18 +1563,36 @@ let currentUser = null;
 let bgImage = null, bgDataUrl = null;
 let elements = [], connections = [];
 let currentTool = null, cableStart = null, cableWps = [];
-let mousePos = {x:0,y:0};
-let selectedColor = '#ff6b35';
+let mousePos = {x:0,y:0};   // world coords
+let selectedColor = '#cc4400';
 let selectedCableType = 'CYKY-J 3×1.5';
-let currentLayer = 'all'; // 'all','wall','ceil'
+let selectedCableGlow = true;
+let selectedCableWidth = 3;   // px at zoom=1
+let selectedCableDash = false;
+let selectedCableRound = true;
+let currentLayer = 'all';
 let history = [];
-let hoveredConn = null, dragging = null;
+let hoveredConn = null, hoveredEl = null, hoveredWp = null;
+let dragging = null;
 let recolorTarget = null;
 let breakerSlots = 12;
-let breakerData = []; // [{amp:16,type:'B',label:'Zásuvky izba'}]
-
+let breakerData = [];
+let selectedIds = new Set(); // for selection tool
+let selectionBox = null;     // {x1,y1,x2,y2} rubber-band
+ 
+// ── Viewport (pan + zoom) ──────────────────────────────────
+let vp = { x:0, y:0, scale:1 };  // canvas = world*scale + pan
+let vpDragging = false, vpDragStart = null, vpDragOrigin = null;
+ 
 const HIT_R = 16, WP_R = 10;
-
+function hitR(){ return HIT_R/vp.scale; }
+function wpR() { return WP_R/vp.scale;  }
+ 
+// Convert screen → world
+function s2w(sx,sy){ return {x:(sx-vp.x)/vp.scale, y:(sy-vp.y)/vp.scale}; }
+// Convert world → screen
+function w2s(wx,wy){ return {x:wx*vp.scale+vp.x,   y:wy*vp.scale+vp.y};   }
+ 
 // ─── Cable types ───────────────────────────────────
 const CABLE_TYPES = [
   {
@@ -1466,30 +1675,86 @@ const CABLE_TYPES = [
     maxLen:'Závisí od systému, typicky do 50 m',
     risk:'Nikdy nemiešaj signálové káble so silnoprúdovými. Indukcia môže spôsobiť poruchy.',
   },
+  {
+    id:'CYKY-O 3×1.5', name:'CYKY-O 3×1.5', spec:'230V, 10A, plochý-oval', color:'#c9a84c',
+    use:'Svetelné obvody (plochý rez)', norm:'STN 34 7401',
+    full:'Plochý (oválny) trojžilový kábel s PVC izoláciou. Ľahšie sa kladie v drážkach a pod omietku.',
+    where:'Strop, stena – alternatíva ku CYKY-J pre svetelné obvody kde je výhodný plochý profil.',
+    conductors:'L (hnedá/čierna), N (modrá), PE (zelenožltá) — identické so CYKY-J',
+    breaker:'Istič B10A alebo B16A',
+    maxLen:'Rovnaké ako CYKY-J 3×1.5 (~25 m)',
+    risk:'Nie je vhodný pre mokré priestory bez ďalšej ochrany. Nekrúcaj — hrozí prasknutie izolácie.',
+  },
+  {
+    id:'CYKY-O 3×2.5', name:'CYKY-O 3×2.5', spec:'230V, 16A, plochý-oval', color:'#d4834a',
+    use:'Zásuvkové obvody (plochý rez)', norm:'STN 34 7401',
+    full:'Plochý trojžilový kábel pre zásuvkové obvody. Výhodný pre montáž pod podlahu alebo do tenkých konštrukcií.',
+    where:'Stena – zásuvkové obvody kde je priestor obmedzený.',
+    conductors:'L (hnedá), N (modrá), PE (zelenožltá)',
+    breaker:'Istič B16A',
+    maxLen:'Rovnaké ako CYKY-J 3×2.5 (~20 m)',
+    risk:'Pozor na priechodky — plochý profil sa môže zalomiť.',
+  },
 ];
-
-// ─── Wire colors ───────────────────────────────────
+ 
+// ─── Wire colors (STN IEC 60446) ──────────────────
 const WIRE_COLORS = [
-  {c:'#cc3300',l:'Hnedá (L fáza)'},{c:'#3399ff',l:'Modrá (N nulák)'},{c:'#44dd44',l:'Zelenožltá (PE)'},
-  {c:'#ff6b35',l:'Oranžová'},{c:'#f1c40f',l:'Žltá'},{c:'#9c27b0',l:'Fialová'},
-  {c:'#ffffff',l:'Biela'},{c:'#888',l:'Šedá'},{c:'#222',l:'Čierna'},
+  // Phase conductors
+  {c:'#8B4513',l:'Hnedá — L fáza (STN)'},
+  {c:'#111111',l:'Čierna — L2 fáza (STN)'},
+  {c:'#888888',l:'Šedá — L3 fáza (STN)'},
+  // Neutral
+  {c:'#1a6dcc',l:'Modrá — N nulový vodič (STN)'},
+  // Earth / PE
+  {c:'#228822',l:'Zelenožltá — PE ochranný vodič (STN)'},
+  // PEN
+  {c:'#006600',l:'Zelenožltá+Modrá — PEN (STN)'},
+  // Switched live (switch wire)
+  {c:'#cc4400',l:'Červenohnedá — spínaný L (vypínač)'},
+  // Extra
+  {c:'#f1c40f',l:'Žltá — signálový/ovládací'},
+  {c:'#9b59b6',l:'Fialová — terciárne vedenie'},
+  {c:'#ffffff',l:'Biela — všeobecné označenie'},
 ];
-
+ 
+// CYKY-O cross-sections (new official colours per conductor count)
+const CYKY_O_TYPES = [
+  {id:'CYKY-O 2×1.5',  name:'CYKY-O 2×1.5',  spec:'2-žilový plochý, svetlá',   color:'#c9a84c'},
+  {id:'CYKY-O 3×1.5',  name:'CYKY-O 3×1.5',  spec:'3-žilový plochý, svetlá',   color:'#c9a84c'},
+  {id:'CYKY-O 3×2.5',  name:'CYKY-O 3×2.5',  spec:'3-žilový plochý, zásuvky',  color:'#d4834a'},
+  {id:'CYKY-O 5×2.5',  name:'CYKY-O 5×2.5',  spec:'5-žilový plochý, 3-fázy',   color:'#c05050'},
+];
+ 
 // ─── Type labels ───────────────────────────────────
 const TYPE_LABELS = {
-  breaker:'FA Istič', socket_1:'Zásuvka 1x', socket_2:'Zásuvka 2x',
-  socket_schuko:'Schuko 16A', socket_3ph:'Zásuvka 400V 3f',
-  light:'Svetlo', light_spot:'Spot/Downlight', fan:'Ventilátor WC',
-  switch1:'Vypínač č.1', switch5:'Vypínač č.5', switch6:'Vypínač č.6', switch7:'Vypínač č.7'
+  breaker:'FA Istič',
+  // sockets
+  socket_1:'Zásuvka 1×', socket_2:'Zásuvka 2×',
+  socket_schuko:'Schuko 16A', socket_usb:'Zásuvka + USB',
+  socket_floor:'Podlahová zásuvka', socket_outdoor:'Vonkajšia IP44',
+  socket_tv:'TV Anténa', socket_rj45:'RJ45 LAN',
+  socket_3ph:'400V 3φ 16A', socket_3ph32:'400V 3φ 32A', socket_ev:'EV Wallbox',
+  // lights
+  light:'Svetelný vývod', light_spot:'Spot/Downlight',
+  light_led_strip:'LED pásik', light_emergency:'Núdzové svetlo', light_outdoor:'Vonkajšie svetlo',
+  // hvac
+  fan:'Ventilátor WC', heating_floor:'Podlah. kúrenie',
+  heating_ir:'IR ohrievač', ac_unit:'Klimatizácia', boiler:'Bojler',
+  // switches
+  switch1:'Vypínač č.1', switch5:'Vypínač č.5', switch6:'Vypínač č.6', switch7:'Vypínač č.7',
+  dimmer:'Stmievač', motion_sensor:'Pohybový senzor', doorbell:'Zvonček', thermostat:'Termostat',
+  // protection
+  rcd:'Prúdový chránič (FI)', surge_protector:'Prepäťová ochrana',
+  smoke_detector:'Detektor dymu', electric_meter:'Elektromer', ground_terminal:'Uzemnenie PE',
 };
-
+ 
 // ═══════════════════════════════════════════════════
 //  AUTH — localStorage-based registration / login
 // ═══════════════════════════════════════════════════
 const AUTH_KEY     = 'elektro_users_v1';
 const SESSION_KEY  = 'elektro_session_v1';
 const REMEMBER_KEY = 'elektro_remember_v1'; // { email, name }
-
+ 
 function getUsers(){ try{ return JSON.parse(localStorage.getItem(AUTH_KEY)||'{}'); }catch(e){return{};} }
 function saveUsers(u){ localStorage.setItem(AUTH_KEY, JSON.stringify(u)); }
 function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); }catch(e){return null;} }
@@ -1498,14 +1763,14 @@ function clearSession(){ localStorage.removeItem(SESSION_KEY); }
 function getRemembered(){ try{ return JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null'); }catch(e){return null;} }
 function saveRemembered(r){ localStorage.setItem(REMEMBER_KEY, JSON.stringify(r)); }
 function clearRemembered(){ localStorage.removeItem(REMEMBER_KEY); }
-
+ 
 // simple hash (not cryptographic — for demo/local use only)
 function hashPw(pw){
   let h=0;
   for(let i=0;i<pw.length;i++){ h=((h<<5)-h)+pw.charCodeAt(i); h|=0; }
   return h.toString(36);
 }
-
+ 
 function showLanding(){
   document.getElementById('landing').style.display='flex';
   document.getElementById('auth-page').classList.remove('show');
@@ -1529,7 +1794,7 @@ function clearAuthMsgs(){
   ['l-msg','r-msg'].forEach(id=>{ const el=document.getElementById(id); el.textContent=''; el.className='auth-msg'; });
 }
 function showMsg(id, text, type){ const el=document.getElementById(id); el.textContent=text; el.className='auth-msg '+type; }
-
+ 
 // ── Populate login form with saved accounts ──────────────────────────────────
 function populateLoginForm(){
   const users   = getUsers();
@@ -1539,18 +1804,18 @@ function populateLoginForm(){
   const qlHint  = document.getElementById('ql-hint');
   const accList = document.getElementById('accounts-list');
   const manForm = document.getElementById('login-manual-form');
-
+ 
   // Reset
   qlCard.classList.remove('show');
   qlHint.classList.remove('show');
   accList.innerHTML='';
-
+ 
   if(emails.length === 0){
     // No accounts at all — just show empty form
     manForm.style.display='';
     return;
   }
-
+ 
   if(emails.length === 1){
     // Single account — show quick-login card
     const email = emails[0];
@@ -1578,7 +1843,7 @@ function populateLoginForm(){
     }
     return;
   }
-
+ 
   // Multiple accounts — show switcher list
   qlHint.textContent='Vyber účet:';
   qlHint.classList.add('show');
@@ -1604,7 +1869,7 @@ function populateLoginForm(){
   });
   manForm.style.display='none';
 }
-
+ 
 // ── Quick-login (single-account one-click) ───────────────────────────────────
 function quickLogin(){
   const email = document.getElementById('quick-login-card').dataset.email;
@@ -1619,13 +1884,13 @@ function quickLogin(){
   document.getElementById('l-email').value=email;
   doLogin();
 }
-
+ 
 function togglePw(inputId, icon){
   const inp=document.getElementById(inputId);
   if(inp.type==='password'){ inp.type='text'; icon.textContent='🙈'; }
   else { inp.type='password'; icon.textContent='👁'; }
 }
-
+ 
 function checkPwStrength(pw){
   const bar=document.getElementById('pw-strength-bar');
   const hint=document.getElementById('pw-strength-hint');
@@ -1636,7 +1901,7 @@ function checkPwStrength(pw){
   else if(score<=3){ bar.className='pw-strength medium'; hint.textContent='Stredné heslo — pridaj číslo alebo symbol'; }
   else{ bar.className='pw-strength strong'; hint.textContent='Silné heslo ✓'; }
 }
-
+ 
 function showForgotHelp(){
   const email=document.getElementById('l-email').value.trim().toLowerCase();
   const users=getUsers();
@@ -1646,7 +1911,7 @@ function showForgotHelp(){
     showMsg('l-msg','Heslá sú uložené lokálne v tvojom prehliadači — žiadny server ich nepozná. Ak si ho zabudol, zaregistruj sa znova s rovnakým e-mailom.','error');
   }
 }
-
+ 
 function doLogin(){
   const email = document.getElementById('l-email').value.trim().toLowerCase();
   const pass  = document.getElementById('l-pass').value;
@@ -1663,7 +1928,7 @@ function doLogin(){
   }
   enterApp(users[email].name, email);
 }
-
+ 
 function doRegister(){
   const name  = document.getElementById('r-name').value.trim();
   const email = document.getElementById('r-email').value.trim().toLowerCase();
@@ -1682,7 +1947,7 @@ function doRegister(){
   showMsg('r-msg','Účet vytvorený! Prihlasujem…','success');
   setTimeout(()=>enterApp(name, email), 800);
 }
-
+ 
 function enterApp(name, email){
   currentUser = { name, email: email||'' };
   document.getElementById('landing').style.display='none';
@@ -1696,23 +1961,23 @@ function enterApp(name, email){
   updateLockedButtons();
   initApp();
 }
-
+ 
 function isGuest(){ return !currentUser || !currentUser.email; }
-
+ 
 function requireLogin(featureName){
   if(!isGuest()) return true;
   showUpgradePrompt(featureName);
   return false;
 }
-
+ 
 function showUpgradePrompt(feature){
   document.getElementById('upgrade-feature').textContent = feature;
   document.getElementById('upgrade-modal').classList.add('open');
 }
-
+ 
 function updateLockedButtons(){
   const locked = isGuest();
-  ['tb-test','tb-cableinfo','tb-3d','tb-save','tb-load','tb-breaker','tb-undo'].forEach(id=>{
+  ['tb-test','tb-cableinfo','tb-3d','tb-save','tb-load','tb-breaker','tb-undo','btn-select'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el) return;
     el.classList.toggle('locked-btn', locked);
@@ -1724,7 +1989,7 @@ function updateLockedButtons(){
     if(el){ el.classList.toggle('locked-btn',locked); }
   });
 }
-
+ 
 function doLogout(){
   clearSession();
   elements=[]; connections=[]; bgImage=null; bgDataUrl=null;
@@ -1733,22 +1998,22 @@ function doLogout(){
   markUnsaved(false);
   showLanding();
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  UNSAVED CHANGES TRACKING
 // ═══════════════════════════════════════════════════
 let unsavedSinceLoad = false; // true once any edit is made after last save/load
-
+ 
 function markUnsaved(val){
   unsavedSinceLoad = val;
   const logo = document.getElementById('topbar-logo');
   if(logo) logo.classList.toggle('has-unsaved', val);
 }
-
+ 
 // Patch saveHistory to mark unsaved
 const _origSaveHistory = saveHistory;
 // We'll override inside initApp after definition — patch directly:
-
+ 
 function logoClick(){
   const hasWork = elements.length > 0 || connections.length > 0;
   if(!hasWork && !unsavedSinceLoad){
@@ -1768,7 +2033,7 @@ function logoClick(){
     `<strong>${connCount}</strong> káblov<br>` +
     (bgDataUrl ? '<strong>Pôdorys</strong>: nahraný<br>' : '') +
     (unsavedSinceLoad ? '<span style="color:var(--yellow)">⚠ Neuložené zmeny od posledného uloženia</span>' : '<span style="color:var(--green)">✓ Projekt bol uložený</span>');
-
+ 
   // Show/hide save button for guests
   const saveBtn = document.getElementById('exit-save-btn');
   const guestNote = document.getElementById('exit-guest-note');
@@ -1781,7 +2046,7 @@ function logoClick(){
   }
   openModal('exit-modal');
 }
-
+ 
 function exitSaveAndLeave(){
   saveProject();            // triggers download
   closeModal('exit-modal');
@@ -1794,7 +2059,7 @@ function exitSaveAndLeave(){
     showLanding();
   }, 400);
 }
-
+ 
 function exitDiscardAndLeave(){
   closeModal('exit-modal');
   elements=[]; connections=[]; bgImage=null; bgDataUrl=null;
@@ -1802,8 +2067,9 @@ function exitDiscardAndLeave(){
   markUnsaved(false);
   showLanding();
 }
-
+ 
 window.addEventListener('load', ()=>{
+  initTheme();
   initPalettes();
   animateLandingCounters();
   // Always show landing first — check for existing session and offer quick-resume
@@ -1812,7 +2078,7 @@ window.addEventListener('load', ()=>{
     showQuickResumeBanner(sess);
   }
 });
-
+ 
 function animateLandingCounters(){
   // Animate stat numbers counting up
   const stats = document.querySelectorAll('.land-stat .sv');
@@ -1839,7 +2105,7 @@ function animateLandingCounters(){
     });
   }
 }
-
+ 
 // ─── Quick-resume banner ────────────────────────────
 function showQuickResumeBanner(sess){
   const banner = document.getElementById('quick-resume-banner');
@@ -1850,7 +2116,7 @@ function showQuickResumeBanner(sess){
   name.textContent   = sess.name || sess.email || 'Používateľ';
   banner.classList.add('show');
 }
-
+ 
 function resumeSession(){
   const sess = getSession();
   if(sess){
@@ -1858,12 +2124,12 @@ function resumeSession(){
     enterApp(sess.name, sess.email);
   }
 }
-
+ 
 function dismissResume(){
   // Hide banner but keep session — user can still log in manually
   document.getElementById('quick-resume-banner').classList.remove('show');
 }
-
+ 
 function resetAllSessions(){
   if(!confirm('Vymazať uložené prihlásenie z tohto prehliadača?\n\nÚčty a heslá ostanú zachované — len sa odhlási aktuálna session.')) return;
   clearSession();
@@ -1872,13 +2138,13 @@ function resetAllSessions(){
   populateLoginForm && setTimeout(populateLoginForm, 100);
   alert('Prihlásenie vymazané. Pri ďalšom otvorení aplikácie uvidíš prihlasovaciu stránku.');
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════════
 const canvas = document.getElementById('appCanvas');
 const ctx    = canvas.getContext('2d');
-
+ 
 function initApp(){
   resizeCanvas();
   buildCableTypeList();
@@ -1891,10 +2157,10 @@ function resizeCanvas(){
   const area = document.getElementById('canvas-area');
   canvas.width  = area.clientWidth;
   canvas.height = area.clientHeight;
-  drawScene();
+  if(typeof drawScene==='function') drawScene();
 }
 window.addEventListener('resize', resizeCanvas);
-
+ 
 function initPalettes(){
   // Wire color swatches in sidebar
   const pal = document.getElementById('wire-pal');
@@ -1908,7 +2174,7 @@ function initPalettes(){
     sw.onclick=()=>{ selectedColor=wc.c; document.querySelectorAll('.w-sw').forEach(s=>s.classList.remove('sel')); sw.classList.add('sel'); };
     pal.appendChild(sw);
   });
-
+ 
   // Recolor popup swatches
   const rps=document.getElementById('rp-swatches'); rps.innerHTML='';
   WIRE_COLORS.forEach(wc=>{
@@ -1921,7 +2187,7 @@ function initPalettes(){
     rps.appendChild(sw);
   });
 }
-
+ 
 function buildCableTypeList(){
   const el=document.getElementById('cable-type-list'); el.innerHTML='';
   CABLE_TYPES.forEach(ct=>{
@@ -1932,19 +2198,19 @@ function buildCableTypeList(){
     el.appendChild(d);
   });
 }
-
+ 
 function syncColorSwatch(c){
   document.querySelectorAll('.w-sw').forEach(s=>{
     s.classList.remove('sel');
     if(s.style.background===c||s.style.backgroundColor===c) s.classList.add('sel');
   });
 }
-
+ 
 function buildLegend(){
   const box=document.getElementById('legend-box');
   box.innerHTML = CABLE_TYPES.map(ct=>`<div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:${ct.color};display:inline-block;flex-shrink:0"></span>${ct.name}</div>`).join('');
 }
-
+ 
 function buildCableRefList(){
   const container = document.getElementById('cable-ref-list');
   if(!container) return;
@@ -1973,14 +2239,14 @@ function buildCableRefList(){
     container.appendChild(card);
   });
 }
-
+ 
 function toggleCableRef(hId, bId){
   const h=document.getElementById(hId), b=document.getElementById(bId);
   const open=b.classList.contains('open');
   b.classList.toggle('open',!open);
   h.classList.toggle('open',!open);
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  LAYERS
 // ═══════════════════════════════════════════════════
@@ -1995,7 +2261,7 @@ function setLayer(l){
   document.getElementById('sb-layer').textContent='Vrstva: '+{all:'Všetko',wall:'Stena',ceil:'Strop'}[l];
   drawScene();
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  TOOL SELECTOR
 // ═══════════════════════════════════════════════════
@@ -2011,41 +2277,36 @@ const TOOL_MSG = {
   move:'✥ Ťahaj prvky alebo lomové body káblov',
   recolor:'🎨 Klikni na kábel pre zmenu farby',
   info:'ℹ Hover nad káblom pre podrobnosti, klikni pre trvalý popis',
+  select:'⬚ VÝBER: ťahaj obdĺžnik, klikni prvok, Delete=vymazať, ESC=zruš výber',
   eraser:'✕ Klikni na prvok alebo kábel pre vymazanie',
 };
-
+ 
 function setTool(t){
   currentTool=t; cableStart=null; cableWps=[];
   hoveredConn=null; hideRPop();
   document.querySelectorAll('.tool-btn').forEach(b=>b.classList.remove('active'));
   const btn=document.getElementById('btn-'+t);
   if(btn) btn.classList.add('active');
-  canvas.style.cursor=t==='move'?'grab':'crosshair';
+  canvas.style.cursor=t==='move'?'grab':t==='select'?'default':'crosshair';
+  selectedIds.clear(); selectionBox=null;
   setStatus(TOOL_MSG[t]||'');
   drawScene();
 }
-
-// keyboard shortcuts
-document.addEventListener('keydown', e=>{
-  if(!document.getElementById('app').classList.contains('show')) return;
-  if(e.target.tagName==='INPUT') return;
-  const map={b:'breaker',c:'cable',v:'move',e:'eraser',l:'light',z:'undo'};
-  const k=e.key.toLowerCase();
-  if(k==='z'&&(e.ctrlKey||e.metaKey)){undoLast();return;}
-  if(map[k]){ if(k==='z') undoLast(); else setTool(map[k]); }
-});
-
+ 
+// keyboard shortcuts handled in keydown listener above
+ 
 // ═══════════════════════════════════════════════════
-//  HIT TESTING
+//  HIT TESTING  (all in world coords)
 // ═══════════════════════════════════════════════════
-function getElAt(x,y){ for(let i=elements.length-1;i>=0;i--) if(Math.hypot(elements[i].x-x,elements[i].y-y)<HIT_R) return elements[i]; return null; }
-function getWpAt(x,y){ for(const c of connections) for(let i=0;i<c.waypoints.length;i++) if(Math.hypot(c.waypoints[i].x-x,c.waypoints[i].y-y)<WP_R) return{conn:c,idx:i}; return null; }
-function getConnAt(x,y){
+function getElAt(wx,wy){ for(let i=elements.length-1;i>=0;i--) if(Math.hypot(elements[i].x-wx,elements[i].y-wy)<hitR()) return elements[i]; return null; }
+function getWpAt(wx,wy){ for(const c of connections) for(let i=0;i<c.waypoints.length;i++) if(Math.hypot(c.waypoints[i].x-wx,c.waypoints[i].y-wy)<wpR()) return{conn:c,idx:i}; return null; }
+function getConnAt(wx,wy){
+  const thresh=8/vp.scale;
   for(const c of connections){
     const fe=elements.find(e=>e.id===c.from), te=elements.find(e=>e.id===c.to);
     if(!fe||!te) continue;
     const pts=[{x:fe.x,y:fe.y},...c.waypoints,{x:te.x,y:te.y}];
-    for(let i=0;i<pts.length-1;i++) if(distSeg(x,y,pts[i],pts[i+1])<7) return c;
+    for(let i=0;i<pts.length-1;i++) if(distSeg(wx,wy,pts[i],pts[i+1])<thresh) return c;
   }
   return null;
 }
@@ -2055,64 +2316,217 @@ function distSeg(px,py,a,b){
   const t=Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/l2));
   return Math.hypot(px-a.x-t*dx,py-a.y-t*dy);
 }
-
+// snap to nearest element within snapR
+function snapToEl(wx,wy,excludeId){
+  const snapR=20/vp.scale;
+  for(let i=elements.length-1;i>=0;i--){
+    const el=elements[i]; if(el.id===excludeId) continue;
+    if(Math.hypot(el.x-wx,el.y-wy)<snapR) return el;
+  }
+  return null;
+}
+// snap to nearest waypoint of any connection
+function snapToWp(wx,wy){
+  const snapR=14/vp.scale;
+  for(const c of connections)
+    for(let i=0;i<c.waypoints.length;i++){
+      const wp=c.waypoints[i];
+      if(Math.hypot(wp.x-wx,wp.y-wy)<snapR) return wp;
+    }
+  return null;
+}
+ 
 // ═══════════════════════════════════════════════════
-//  DRAG
+//  VIEWPORT HELPERS
 // ═══════════════════════════════════════════════════
+function cxy(e){ const r=canvas.getBoundingClientRect(); return{sx:e.clientX-r.left,sy:e.clientY-r.top}; }
+function cwxy(e){ const {sx,sy}=cxy(e); return s2w(sx,sy); }
+ 
+// ═══════════════════════════════════════════════════
+//  ZOOM (scroll wheel)
+// ═══════════════════════════════════════════════════
+canvas.addEventListener('wheel',e=>{
+  if(!document.getElementById('app').classList.contains('show')) return;
+  e.preventDefault();
+  const {sx,sy}=cxy(e);
+  const factor = e.deltaY<0 ? 1.1 : 0.9;
+  const newScale = Math.max(0.1, Math.min(10, vp.scale*factor));
+  // zoom toward cursor
+  vp.x = sx - (sx-vp.x)*(newScale/vp.scale);
+  vp.y = sy - (sy-vp.y)*(newScale/vp.scale);
+  vp.scale = newScale;
+  document.getElementById('sb-zoom').textContent = `${Math.round(vp.scale*100)}%`;
+  drawScene();
+},{passive:false});
+ 
+// ── middle-mouse pan ─────────────────────────────────
 canvas.addEventListener('mousedown',e=>{
-  if(currentTool!=='move') return;
-  const {x,y}=cxy(e), el=getElAt(x,y);
-  if(el){dragging={type:'el',ref:el,ox:x-el.x,oy:y-el.y};canvas.style.cursor='grabbing';return;}
-  const wp=getWpAt(x,y);
-  if(wp){dragging={type:'wp',ref:wp.conn,idx:wp.idx,ox:x-wp.conn.waypoints[wp.idx].x,oy:y-wp.conn.waypoints[wp.idx].y};canvas.style.cursor='grabbing';}
+  if(e.button===1){ e.preventDefault(); vpDragging=true; vpDragStart={sx:e.clientX,sy:e.clientY}; vpDragOrigin={x:vp.x,y:vp.y}; canvas.style.cursor='grabbing'; return; }
+ 
+  // ── MOVE tool drag ────────────────────────────────
+  if(currentTool==='move'||currentTool==='select'){
+    const {x,y}=cwxy(e);
+    if(currentTool==='move'){
+      const el=getElAt(x,y);
+      if(el){dragging={type:'el',ref:el,ox:x-el.x,oy:y-el.y};canvas.style.cursor='grabbing';return;}
+      const wp=getWpAt(x,y);
+      if(wp){dragging={type:'wp',ref:wp.conn,idx:wp.idx,ox:x-wp.conn.waypoints[wp.idx].x,oy:y-wp.conn.waypoints[wp.idx].y};canvas.style.cursor='grabbing';return;}
+      // pan with left-drag on empty space in move mode
+      vpDragging=true; vpDragStart={sx:e.clientX,sy:e.clientY}; vpDragOrigin={x:vp.x,y:vp.y}; canvas.style.cursor='grabbing';
+    } else if(currentTool==='select'){
+      const el=getElAt(x,y);
+      if(!el){ selectionBox={x1:x,y1:y,x2:x,y2:y}; }
+    }
+  }
+  // ── space+drag = pan ──────────────────────────────
+  if(spaceDown){
+    vpDragging=true; vpDragStart={sx:e.clientX,sy:e.clientY}; vpDragOrigin={x:vp.x,y:vp.y};
+    canvas.style.cursor='grabbing';
+  }
 });
+ 
+let spaceDown=false;
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&document.getElementById('app').classList.contains('show')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+    spaceDown=true; if(currentTool!=='move') canvas.style.cursor='grab'; e.preventDefault();
+  }
+  // ── ESC — cancel cable drawing ────────────────────
+  if(e.code==='Escape'){ cableStart=null; cableWps=[]; selectionBox=null; drawScene(); setStatus('Kreslenie kábla zrušené.'); }
+  // ── Backspace — remove last waypoint ─────────────
+  if(e.code==='Backspace'&&cableStart&&cableWps.length){
+    cableWps.pop(); drawScene();
+    setStatus(`↩ Lom zrušený (zostáva ${cableWps.length})`);
+  }
+  // ── Delete — remove selected ──────────────────────
+  if(e.code==='Delete'&&selectedIds.size>0){
+    saveHistory();
+    connections=connections.filter(c=>!selectedIds.has(c.id)&&!selectedIds.has(c.from)&&!selectedIds.has(c.to));
+    elements=elements.filter(el=>!selectedIds.has(el.id));
+    selectedIds.clear(); drawScene(); updateRPanel();
+  }
+  // keyboard shortcuts (skip if typing)
+  if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const map={b:'breaker',c:'cable',v:'move',e:'eraser',l:'light',s:'select'};
+  const k=e.key.toLowerCase();
+  if(k==='z'&&(e.ctrlKey||e.metaKey)){undoLast();return;}
+  if(map[k]) setTool(map[k]);
+});
+document.addEventListener('keyup',e=>{ if(e.code==='Space'){ spaceDown=false; canvas.style.cursor=currentTool==='move'?'grab':'crosshair'; } });
+ 
 canvas.addEventListener('mousemove',e=>{
-  const {x,y}=cxy(e); mousePos={x,y};
+  if(vpDragging){
+    vp.x=vpDragOrigin.x+(e.clientX-vpDragStart.sx);
+    vp.y=vpDragOrigin.y+(e.clientY-vpDragStart.sy);
+    drawScene(); return;
+  }
+  const {x,y}=cwxy(e); mousePos={x,y};
   document.getElementById('sb-coords').textContent=`x:${Math.round(x)} y:${Math.round(y)}`;
+ 
   if(dragging){
-    if(dragging.type==='el'){dragging.ref.x=x-dragging.ox;dragging.ref.y=y-dragging.oy;}
-    else{dragging.ref.waypoints[dragging.idx].x=x-dragging.ox;dragging.ref.waypoints[dragging.idx].y=y-dragging.oy;}
-    drawScene();
-  } else if(cableStart){ drawScene(); }
-  else if(currentTool==='recolor'||currentTool==='info'){
-    const prev=hoveredConn; hoveredConn=getConnAt(x,y);
-    canvas.style.cursor=hoveredConn?'pointer':'crosshair';
-    if(hoveredConn!==prev) drawScene();
-    if(currentTool==='info' && hoveredConn) showCableInfoPop(hoveredConn, e.clientX, e.clientY);
-    else hideCableInfoPop();
-  } else { hideCableInfoPop(); }
+    if(dragging.type==='el'){
+      let nx=x-dragging.ox, ny=y-dragging.oy;
+      // snap to other elements
+      const snap=snapToEl(nx+dragging.ox,ny+dragging.oy,dragging.ref.id);
+      dragging.ref.x=nx; dragging.ref.y=ny;
+    } else {
+      dragging.ref.waypoints[dragging.idx].x=x-dragging.ox;
+      dragging.ref.waypoints[dragging.idx].y=y-dragging.oy;
+    }
+    drawScene(); return;
+  }
+ 
+  if(selectionBox){ selectionBox.x2=x; selectionBox.y2=y; drawScene(); return; }
+ 
+  if(cableStart){ drawScene(); return; }
+ 
+  // hover detection for ALL tools
+  const prevEl=hoveredEl, prevConn=hoveredConn, prevWp=hoveredWp;
+  hoveredEl   = getElAt(x,y);
+  hoveredWp   = !hoveredEl ? getWpAt(x,y) : null;
+  hoveredConn = (!hoveredEl&&!hoveredWp) ? getConnAt(x,y) : null;
+ 
+  if(hoveredEl||hoveredWp) canvas.style.cursor='pointer';
+  else if(currentTool==='move'||spaceDown) canvas.style.cursor='grab';
+  else canvas.style.cursor='crosshair';
+ 
+  if(hoveredEl!==prevEl||hoveredConn!==prevConn||hoveredWp!==prevWp) drawScene();
+ 
+  if((currentTool==='info') && hoveredConn) showCableInfoPop(hoveredConn, e.clientX, e.clientY);
+  else hideCableInfoPop();
 });
-canvas.addEventListener('mouseup',()=>{ if(dragging){saveHistory();dragging=null;canvas.style.cursor=currentTool==='move'?'grab':'crosshair';drawScene();updateRPanel();} });
-canvas.addEventListener('mouseleave',()=>hideCableInfoPop());
-function cxy(e){ const r=canvas.getBoundingClientRect(); return{x:e.clientX-r.left,y:e.clientY-r.top}; }
-
+ 
+canvas.addEventListener('mouseup',e=>{
+  if(e.button===1||vpDragging){ vpDragging=false; canvas.style.cursor=currentTool==='move'?'grab':'crosshair'; return; }
+  if(dragging){ saveHistory(); dragging=null; canvas.style.cursor=currentTool==='move'?'grab':'crosshair'; drawScene(); updateRPanel(); return; }
+  if(selectionBox){
+    const x1=Math.min(selectionBox.x1,selectionBox.x2), y1=Math.min(selectionBox.y1,selectionBox.y2);
+    const x2=Math.max(selectionBox.x1,selectionBox.x2), y2=Math.max(selectionBox.y1,selectionBox.y2);
+    selectedIds.clear();
+    elements.forEach(el=>{ if(el.x>=x1&&el.x<=x2&&el.y>=y1&&el.y<=y2) selectedIds.add(el.id); });
+    connections.forEach(c=>{ if(selectedIds.has(c.from)||selectedIds.has(c.to)) selectedIds.add(c.id); });
+    selectionBox=null; drawScene();
+  }
+});
+canvas.addEventListener('mouseleave',()=>{ hideCableInfoPop(); vpDragging=false; });
+ 
 // ═══════════════════════════════════════════════════
-//  CLICK
+//  CLICK  (world coords)
 // ═══════════════════════════════════════════════════
 canvas.addEventListener('click',e=>{
-  if(!currentTool||currentTool==='move') return;
-  const {x,y}=cxy(e), clicked=getElAt(x,y);
-
+  if(vpDragging||dragging) return;
+  if(!currentTool||currentTool==='move'||currentTool==='select') return;
+  const {x,y}=cwxy(e);
+  const clicked=getElAt(x,y);
+  const clickedWp=!clicked?getWpAt(x,y):null;
+  const clickedConn=(!clicked&&!clickedWp)?getConnAt(x,y):null;
+ 
+  // ── ERASER ──────────────────────────────────────
   if(currentTool==='eraser'){
     if(clicked){ saveHistory(); connections=connections.filter(c=>c.from!==clicked.id&&c.to!==clicked.id); elements=elements.filter(el=>el.id!==clicked.id); drawScene();updateRPanel(); return; }
-    const c=getConnAt(x,y); if(c){saveHistory();connections=connections.filter(x=>x!==c);drawScene();updateRPanel();} return;
+    if(clickedConn){ saveHistory(); connections=connections.filter(c=>c!==clickedConn); drawScene();updateRPanel(); } return;
   }
-  if(currentTool==='recolor'){ const c=getConnAt(x,y); if(c) showRPop(c,e.clientX,e.clientY); return; }
-  if(currentTool==='info'){ const c=getConnAt(x,y); if(c) showCableInfoModal(c); return; }
+  // ── RECOLOR ─────────────────────────────────────
+  if(currentTool==='recolor'){ if(clickedConn) showRPop(clickedConn,e.clientX,e.clientY); return; }
+  // ── INFO ────────────────────────────────────────
+  if(currentTool==='info'){ if(clickedConn) showCableInfoModal(clickedConn); return; }
+ 
+  // ── CABLE ───────────────────────────────────────
   if(currentTool==='cable'){
-    if(!cableStart){ if(clicked){cableStart=clicked;cableWps=[];setStatus('🔌 Klikni pre lom alebo na cieľový prvok');drawScene();} }
-    else{
+    if(!cableStart){
+      if(clicked){ cableStart=clicked; cableWps=[]; setStatus('🔌 Klikni pre lom, ESC=zruš, Backspace=zruš posledný lom'); drawScene(); }
+      else { setStatus('⚠ Kábel musí začínať na prvku'); }
+    } else {
+      // clicked an existing element → finish
       if(clicked&&clicked.id!==cableStart.id){
         const exists=connections.some(c=>(c.from===cableStart.id&&c.to===clicked.id)||(c.from===clicked.id&&c.to===cableStart.id));
-        if(!exists){ saveHistory(); connections.push({id:uid(),from:cableStart.id,to:clicked.id,waypoints:[...cableWps],color:selectedColor,cableType:selectedCableType,layer:currentLayer==='all'?'wall':currentLayer}); }
-        cableStart=null;cableWps=[];setStatus('🔌 Kábel zapojený.');drawScene();updateRPanel();
-      } else if(!clicked){cableWps.push({x,y});drawScene();}
+        if(!exists){ saveHistory(); connections.push({id:uid(),from:cableStart.id,to:clicked.id,waypoints:[...cableWps],color:selectedColor,cableType:selectedCableType,layer:currentLayer==='all'?'wall':currentLayer,glow:selectedCableGlow,width:selectedCableWidth,dash:selectedCableDash,round:selectedCableRound}); }
+        cableStart=null;cableWps=[];setStatus('🔌 Kábel zapojený. ESC=zruš nový');drawScene();updateRPanel();
+      } else if(!clicked){
+        // snap to existing waypoint → join cable to that point
+        const wp=snapToWp(x,y);
+        cableWps.push(wp?{x:wp.x,y:wp.y}:{x,y});
+        drawScene();
+      }
     }
     return;
   }
-  if(!clicked){ saveHistory(); elements.push({id:uid(),type:currentTool,x,y,label:''}); drawScene();updateRPanel(); }
+ 
+  // ── SELECT single click ─────────────────────────
+  if(currentTool==='select'){
+    if(clicked){ if(!selectedIds.has(clicked.id)){selectedIds.clear();} selectedIds.add(clicked.id); drawScene(); }
+    else if(clickedConn){ selectedIds.clear(); selectedIds.add(clickedConn.id); drawScene(); }
+    else { selectedIds.clear(); drawScene(); }
+    return;
+  }
+ 
+  // ── PLACE ELEMENT ────────────────────────────────
+  if(!clicked&&!clickedConn&&!clickedWp){
+    saveHistory();
+    elements.push({id:uid(),type:currentTool,x,y,label:''});
+    drawScene();updateRPanel();
+  }
 });
-
+ 
 // ═══════════════════════════════════════════════════
 //  UNDO / HISTORY
 // ═══════════════════════════════════════════════════
@@ -2123,12 +2537,12 @@ function saveHistory(){
 }
 function undoLast(){ if(!requireLogin('Späť (História)')) return; if(!history.length)return; const s=history.pop(); elements=s.el;connections=s.co; cableStart=null;cableWps=[];drawScene();updateRPanel(); }
 function uid(){ return Date.now()+Math.random(); }
-
+ 
 // ═══════════════════════════════════════════════════
 //  SAVE / LOAD
 // ═══════════════════════════════════════════════════
 function saveProject(){
-  const data=JSON.stringify({v:3,elements,connections,bgImage:bgDataUrl,breakerSlots,breakerData});
+  const data=JSON.stringify({v:4,elements,connections,bgImage:bgDataUrl,breakerSlots,breakerData,vp});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
   a.download='projekt.elektro'; a.click();
@@ -2144,6 +2558,7 @@ function loadProject(e){
       saveHistory();
       elements=d.elements||[]; connections=d.connections||[];
       breakerSlots=d.breakerSlots||12; breakerData=d.breakerData||[];
+      if(d.vp) vp={...d.vp};
       if(d.bgImage){bgDataUrl=d.bgImage;const img=new Image();img.onload=()=>{bgImage=img;drawScene();};img.src=bgDataUrl;}
       else{bgImage=null;bgDataUrl=null;}
       cableStart=null;cableWps=[];
@@ -2159,81 +2574,169 @@ function loadBg(e){
   r.onload=ev=>{bgDataUrl=ev.target.result;const img=new Image();img.onload=()=>{bgImage=img;drawScene();};img.src=bgDataUrl;};
   if(e.target.files[0]) r.readAsDataURL(e.target.files[0]);
 }
-
+ 
 // ═══════════════════════════════════════════════════
-//  DRAWING ENGINE
+//  DRAWING ENGINE  (viewport-aware)
 // ═══════════════════════════════════════════════════
 function drawScene(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  // Background
-  if(bgImage) ctx.drawImage(bgImage,0,0,canvas.width,canvas.height);
-  else{ ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height); drawGrid(); }
-
+ 
+  // Background + grid (in screen space)
+  const bg=getComputedStyle(document.documentElement).getPropertyValue('--canvas-bg').trim()||'#1a1a2e';
+  ctx.fillStyle=bg; ctx.fillRect(0,0,canvas.width,canvas.height);
+  drawGrid();
+  if(bgImage){
+    // draw pôdorys transformed with viewport
+    ctx.save(); ctx.translate(vp.x,vp.y); ctx.scale(vp.scale,vp.scale);
+    // draw at fixed world-size so it doesn't shrink when zoomed
+    const bw=canvas.width, bh=canvas.height; // world units = screen at scale=1
+    ctx.globalAlpha=.9;
+    ctx.drawImage(bgImage,0,0,bw,bh);
+    ctx.globalAlpha=1;
+    ctx.restore();
+  }
+ 
+  // World-space drawing
+  ctx.save();
+  ctx.translate(vp.x,vp.y); ctx.scale(vp.scale,vp.scale);
+ 
+  // Selection box
+  if(selectionBox){
+    const x1=Math.min(selectionBox.x1,selectionBox.x2), y1=Math.min(selectionBox.y1,selectionBox.y2);
+    const x2=Math.max(selectionBox.x1,selectionBox.x2), y2=Math.max(selectionBox.y1,selectionBox.y2);
+    ctx.fillStyle='rgba(91,143,168,.12)'; ctx.fillRect(x1,y1,x2-x1,y2-y1);
+    ctx.strokeStyle='#5b8fa8'; ctx.lineWidth=1/vp.scale; ctx.setLineDash([4/vp.scale,3/vp.scale]);
+    ctx.strokeRect(x1,y1,x2-x1,y2-y1); ctx.setLineDash([]);
+  }
+ 
   // Connections
   connections.forEach(c=>{
     if(currentLayer!=='all'&&c.layer&&c.layer!==currentLayer) return;
     const fe=elements.find(e=>e.id===c.from),te=elements.find(e=>e.id===c.to);
     if(!fe||!te) return;
     const pts=[{x:fe.x,y:fe.y},...c.waypoints,{x:te.x,y:te.y}];
-    // layer-based color overlay
-    let col = c.color||'#ff6b35';
-    if(currentLayer==='all'){
-      if(c.layer==='ceil') col=blendHex(col,'#00b0ff',0.35);
-      // wall stays normal
-    }
-    if((currentTool==='recolor'||currentTool==='info')&&c===hoveredConn){
-      ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=10;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=.25;
-      ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);ctx.stroke();ctx.restore();
-    }
-    drawWire(pts,col,false,c.layer||'wall');
+    let col=c.color||'#cc4400';
+    if(currentLayer==='all'&&c.layer==='ceil') col=blendHex(col,'#5a9ec4',0.35);
+    const isHov=c===hoveredConn;
+    const isSel=selectedIds.has(c.id);
+    drawWire(pts,col,false,c.layer||'wall',c,isHov,isSel);
   });
-
+ 
   // Live cable preview
   if(cableStart){
-    ctx.strokeStyle='#00bfff';ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(cableStart.x,cableStart.y,22,0,2*Math.PI);ctx.stroke();
+    // glow ring on start element
+    ctx.strokeStyle='#5b8fa8'; ctx.lineWidth=2/vp.scale;
+    ctx.setLineDash([5/vp.scale,3/vp.scale]);
+    ctx.beginPath(); ctx.arc(cableStart.x,cableStart.y,20/vp.scale,0,2*Math.PI); ctx.stroke();
+    ctx.setLineDash([]);
     const pts=[{x:cableStart.x,y:cableStart.y},...cableWps,mousePos];
-    drawWire(pts,selectedColor,true,currentLayer==='ceil'?'ceil':'wall');
-    cableWps.forEach(wp=>{ ctx.fillStyle=selectedColor;ctx.beginPath();ctx.arc(wp.x,wp.y,4,0,2*Math.PI);ctx.fill(); });
+    drawWire(pts,selectedColor,true,'wall',null,false,false);
+    // waypoint dots
+    cableWps.forEach(wp=>{
+      ctx.fillStyle=selectedColor; ctx.strokeStyle='#fff'; ctx.lineWidth=1/vp.scale;
+      ctx.beginPath(); ctx.arc(wp.x,wp.y,5/vp.scale,0,2*Math.PI); ctx.fill(); ctx.stroke();
+    });
+    // snap indicator
+    const snap=snapToEl(mousePos.x,mousePos.y,cableStart.id);
+    if(snap){ ctx.strokeStyle='#6aaa7a'; ctx.lineWidth=2/vp.scale; ctx.beginPath(); ctx.arc(snap.x,snap.y,18/vp.scale,0,2*Math.PI); ctx.stroke(); }
   }
-
+ 
   // Elements
-  elements.forEach(drawElement);
+  elements.forEach(el=>{
+    const isHov=el===hoveredEl;
+    const isSel=selectedIds.has(el.id);
+    if(isHov||isSel){
+      ctx.save();
+      ctx.shadowColor=isSel?'#5b8fa8':'#fff'; ctx.shadowBlur=isSel?12:8;
+      drawElement(el);
+      ctx.restore();
+    } else {
+      drawElement(el);
+    }
+  });
+ 
+  // Hover waypoint highlight
+  if(hoveredWp){
+    ctx.fillStyle='#fff'; ctx.globalAlpha=.6;
+    ctx.beginPath(); ctx.arc(hoveredWp.conn.waypoints[hoveredWp.idx].x,hoveredWp.conn.waypoints[hoveredWp.idx].y,8/vp.scale,0,2*Math.PI); ctx.fill();
+    ctx.globalAlpha=1;
+  }
+ 
+  ctx.restore(); // end world-space
 }
-
+ 
 function drawGrid(){
-  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;
-  for(let x=0;x<canvas.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();}
-  for(let y=0;y<canvas.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();}
+  const step=40; // world units
+  // compute visible world bounds
+  const x0=(-vp.x)/vp.scale, y0=(-vp.y)/vp.scale;
+  const x1=x0+canvas.width/vp.scale, y1=y0+canvas.height/vp.scale;
+  const isDark=document.documentElement.getAttribute('data-theme')!=='light';
+  ctx.strokeStyle=isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.06)';
+  ctx.lineWidth=1;
+  const sx=Math.floor(x0/step)*step;
+  const sy=Math.floor(y0/step)*step;
+  for(let wx=sx;wx<x1;wx+=step){
+    const {x}=w2s(wx,0);
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();
+  }
+  for(let wy=sy;wy<y1;wy+=step){
+    const {y}=w2s(0,wy);
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();
+  }
+  // major grid every 200 world units
+  ctx.strokeStyle=isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.1)';
+  for(let wx=Math.floor(x0/200)*200;wx<x1;wx+=200){
+    const {x}=w2s(wx,0);
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();
+  }
+  for(let wy=Math.floor(y0/200)*200;wy<y1;wy+=200){
+    const {y}=w2s(0,wy);
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();
+  }
 }
-
-function drawWire(pts,color,dashed,layer){
+ 
+function drawWire(pts,color,dashed,layer,conn,isHov,isSel){
+  if(pts.length<2) return;
   ctx.save();
-  // Shadow for depth
-  if(!dashed){ctx.shadowColor=color+'88';ctx.shadowBlur=4;}
-  ctx.strokeStyle=color;ctx.lineWidth=dashed?2:3;ctx.lineCap='round';ctx.lineJoin='round';
-  if(dashed){ctx.setLineDash([8,5]);ctx.globalAlpha=.7;}
-  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
-  for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x,pts[i].y);
-  ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;ctx.globalAlpha=1;
-
-  // Layer indicator tick on midpoint
-  if(!dashed&&pts.length>=2){
+  const w=(conn?.width||selectedCableWidth)/vp.scale;
+  const useGlow=conn?conn.glow!==false:selectedCableGlow;
+  const useDash=dashed||(conn?.dash);
+  const useRound=(conn?.round!==false);
+ 
+  // glow pass
+  if(useGlow&&!useDash){
+    ctx.shadowColor=color; ctx.shadowBlur=(isHov?14:6)/vp.scale;
+  }
+  if(isSel){ ctx.strokeStyle='#5b8fa8'; ctx.lineWidth=(w+4/vp.scale); ctx.lineCap='round'; ctx.lineJoin=useRound?'round':'miter';
+    ctx.globalAlpha=.3; ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y); pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y)); ctx.stroke(); ctx.globalAlpha=1; }
+ 
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin=useRound?'round':'miter';
+  if(useDash){ ctx.setLineDash([12/vp.scale,6/vp.scale]); ctx.globalAlpha=.7; }
+  ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+  pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1; ctx.shadowBlur=0;
+ 
+  // layer mid-dot
+  if(!useDash&&pts.length>=2){
     const mid=Math.floor((pts.length-1)/2);
     const mx=(pts[mid].x+pts[mid+1].x)/2, my=(pts[mid].y+pts[mid+1].y)/2;
-    ctx.fillStyle=layer==='ceil'?'#00b0ff':'#ff6b35';
-    ctx.strokeStyle='#000';ctx.lineWidth=1;
-    ctx.beginPath();ctx.arc(mx,my,4,0,2*Math.PI);ctx.fill();ctx.stroke();
+    ctx.fillStyle=layer==='ceil'?'#5a9ec4':'#d4834a';
+    ctx.strokeStyle='rgba(0,0,0,.5)'; ctx.lineWidth=.8/vp.scale;
+    ctx.beginPath(); ctx.arc(mx,my,3/vp.scale,0,2*Math.PI); ctx.fill(); ctx.stroke();
   }
-
-  // Waypoint handles
-  if(!dashed) pts.slice(1,-1).forEach(wp=>{
-    ctx.fillStyle=color;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.arc(wp.x,wp.y,5,0,2*Math.PI);ctx.fill();ctx.stroke();
+  // waypoint handles
+  if(!useDash) pts.slice(1,-1).forEach(wp=>{
+    ctx.fillStyle=color; ctx.strokeStyle='#fff'; ctx.lineWidth=1.2/vp.scale;
+    ctx.beginPath(); ctx.arc(wp.x,wp.y,5/vp.scale,0,2*Math.PI); ctx.fill(); ctx.stroke();
   });
+  // hover highlight
+  if(isHov&&!useDash){
+    ctx.strokeStyle='rgba(255,255,255,.25)'; ctx.lineWidth=(w+5/vp.scale);
+    ctx.globalAlpha=.2; ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y); pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y)); ctx.stroke(); ctx.globalAlpha=1;
+  }
   ctx.restore();
 }
-
+ 
 // color blend helper
 function blendHex(c1,c2,t){
   const p=s=>parseInt(s,16);
@@ -2242,7 +2745,7 @@ function blendHex(c1,c2,t){
   const r=Math.round(r1+(r2-r1)*t),g=Math.round(g1+(g2-g1)*t),b=Math.round(b1+(b2-b1)*t);
   return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
-
+ 
 // ─── Element drawing ───────────────────────────────
 function drawHVB(x,y,accent){
   ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=10;
@@ -2255,11 +2758,43 @@ function drawBreaker(x,y){
   ctx.font='bold 8px Inter,sans-serif';ctx.fillStyle='#111';ctx.textAlign='center';ctx.fillText('FA',x,y+3);ctx.textAlign='left';
 }
 function drawSocket(x,y,type){
-  const cols={socket_1:'#3498db',socket_2:'#2980b9',socket_schuko:'#00bcd4',socket_3ph:'#e74c3c'};
+  const cols={
+    socket_1:'#3498db',socket_2:'#2980b9',socket_schuko:'#00bcd4',
+    socket_usb:'#5b8fa8',socket_floor:'#c9a84c',socket_outdoor:'#6aaa7a',
+    socket_tv:'#9b59b6',socket_rj45:'#00bcd4',
+    socket_3ph:'#c05050',socket_3ph32:'#e74c3c',socket_ev:'#6aaa7a',
+  };
   drawHVB(x,y,cols[type]||'#3498db');
   ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;
-  if(type==='socket_3ph'){
-    ctx.font='bold 8px Inter';ctx.fillStyle='#111';ctx.textAlign='center';ctx.fillText('3φ',x,y+3);ctx.textAlign='left';
+  ctx.font='bold 7px Inter';ctx.fillStyle='#111';ctx.textAlign='center';
+  if(type==='socket_3ph'||type==='socket_3ph32'){
+    ctx.fillText(type==='socket_3ph32'?'3φ32':'3φ',x,y+3);
+  } else if(type==='socket_ev'){
+    ctx.fillText('EV',x,y+3);
+  } else if(type==='socket_tv'){
+    ctx.fillText('TV',x,y+3);
+  } else if(type==='socket_rj45'){
+    ctx.fillText('LAN',x,y+3);
+  } else if(type==='socket_usb'){
+    // standard socket + USB symbol
+    ctx.beginPath();ctx.arc(x,y,9,-Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x+9,y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x,y-14);ctx.stroke();
+    ctx.fillText('U',x+7,y-6);
+  } else if(type==='socket_floor'){
+    // floor socket — dashed border
+    ctx.setLineDash([3,2]);
+    ctx.beginPath();ctx.arc(x,y,9,-Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x+9,y);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x,y-14);ctx.stroke();
+  } else if(type==='socket_outdoor'){
+    // outdoor — circle with triangle roof
+    ctx.beginPath();ctx.arc(x,y,9,-Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x+9,y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x,y-14);ctx.stroke();
+    // roof triangle
+    ctx.beginPath();ctx.moveTo(x-7,y-11);ctx.lineTo(x,y-17);ctx.lineTo(x+7,y-11);ctx.stroke();
   } else {
     ctx.beginPath();ctx.arc(x,y,9,-Math.PI,0);ctx.stroke();
     ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x+9,y);ctx.stroke();
@@ -2267,6 +2802,75 @@ function drawSocket(x,y,type){
     if(type==='socket_2'){ ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x-4,y-9);ctx.stroke(); }
     if(type==='socket_schuko'){ ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.stroke(); }
   }
+  ctx.textAlign='left';
+}
+ 
+function drawHVAC(x,y,type){
+  const cols={heating_floor:'#c07840',heating_ir:'#c05050',ac_unit:'#5a9ec4',boiler:'#e91e63'};
+  drawHVB(x,y,cols[type]||'#c07840');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;
+  ctx.font='bold 7px Inter';ctx.fillStyle='#111';ctx.textAlign='center';
+  if(type==='heating_floor'){
+    // wavy lines
+    for(let i=0;i<2;i++){const oy=y-3+i*6;ctx.beginPath();ctx.moveTo(x-6,oy);ctx.bezierCurveTo(x-3,oy-3,x+3,oy+3,x+6,oy);ctx.stroke();}
+  } else if(type==='heating_ir'){
+    ctx.fillText('IR',x,y+3);
+  } else if(type==='ac_unit'){
+    ctx.fillText('AC',x,y+3);
+    // snowflake arms
+    ctx.beginPath();ctx.moveTo(x-7,y-7);ctx.lineTo(x+7,y+7);ctx.moveTo(x+7,y-7);ctx.lineTo(x-7,y+7);
+    ctx.moveTo(x,y-10);ctx.lineTo(x,y+10);ctx.moveTo(x-10,y);ctx.lineTo(x+10,y);ctx.stroke();
+  } else if(type==='boiler'){
+    ctx.beginPath();ctx.arc(x,y,8,0,2*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x,y-13);ctx.stroke();
+  }
+  ctx.textAlign='left';
+}
+ 
+function drawProtection(x,y,type){
+  const cols={rcd:'#c07840',surge_protector:'#c9a84c',smoke_detector:'#c05050',electric_meter:'#6aaa7a',ground_terminal:'#44dd44'};
+  drawHVB(x,y,cols[type]||'#888');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;
+  ctx.font='bold 6px Inter';ctx.fillStyle='#111';ctx.textAlign='center';
+  if(type==='rcd'){ ctx.fillText('FI',x,y+2); }
+  else if(type==='surge_protector'){ ctx.fillText('SPD',x,y+2); }
+  else if(type==='smoke_detector'){
+    ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();
+    ctx.setLineDash([2,2]);ctx.beginPath();ctx.arc(x,y-12,4,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+  }
+  else if(type==='electric_meter'){ ctx.fillText('kWh',x,y+2); }
+  else if(type==='ground_terminal'){
+    ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x,y+4);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-8,y+4);ctx.lineTo(x+8,y+4);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-5,y+7);ctx.lineTo(x+5,y+7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-2,y+10);ctx.lineTo(x+2,y+10);ctx.stroke();
+  }
+  ctx.textAlign='left';
+}
+ 
+function drawSwitch(x,y,type){
+  const cols={dimmer:'#9b59b6',motion_sensor:'#6aaa7a',doorbell:'#c9a84c',thermostat:'#5b8fa8'};
+  drawHVB(x,y,cols[type]||'#c05050');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;
+  ctx.font='bold 6px Inter';ctx.fillStyle='#111';ctx.textAlign='center';
+  if(type==='dimmer'){
+    ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+4,y-4);ctx.lineTo(x+10,y-10);ctx.lineTo(x+13,y-7);ctx.stroke();
+    // dimmer curve
+    ctx.beginPath();ctx.arc(x+5,y-8,3,-0.5,Math.PI+0.5);ctx.stroke();
+  } else if(type==='motion_sensor'){
+    ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.stroke();
+    // waves
+    for(let r=4;r<=10;r+=3){ctx.beginPath();ctx.arc(x+8,y,r,-Math.PI/3,Math.PI/3);ctx.stroke();}
+  } else if(type==='doorbell'){
+    ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();
+    ctx.fillStyle='#111';ctx.fillText('🔔',x,y+3);
+  } else if(type==='thermostat'){
+    ctx.strokeRect(x-6,y-7,12,14);
+    ctx.fillText('°C',x,y+3);
+  }
+  ctx.textAlign='left';
 }
 function drawLight(x,y,spot){
   drawHVB(x,y,'#f1c40f');
@@ -2293,20 +2897,45 @@ function drawSw1(x,y){drawHVB(x,y,'#e74c3c');drawSwBase(x,y);ctx.strokeStyle='#1
 function drawSw5(x,y){drawHVB(x,y,'#e74c3c');drawSwBase(x,y);ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+4,y-4);ctx.lineTo(x+10,y-10);ctx.lineTo(x+13,y-7);ctx.stroke();ctx.beginPath();ctx.moveTo(x+2,y-5);ctx.lineTo(x+6,y-12);ctx.lineTo(x+3,y-14);ctx.stroke();}
 function drawSw6(x,y){drawHVB(x,y,'#e74c3c');drawSwBase(x,y);ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+4,y-4);ctx.lineTo(x+10,y-10);ctx.lineTo(x+13,y-7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-4,y+4);ctx.lineTo(x-10,y+10);ctx.lineTo(x-13,y+7);ctx.stroke();}
 function drawSw7(x,y){drawHVB(x,y,'#e74c3c');drawSwBase(x,y);ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+4,y-4);ctx.lineTo(x+10,y-10);ctx.lineTo(x+13,y-7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-4,y+4);ctx.lineTo(x-10,y+10);ctx.lineTo(x-13,y+7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x-9,y-9);ctx.stroke();ctx.beginPath();ctx.moveTo(x+4,y+4);ctx.lineTo(x+9,y+9);ctx.stroke();}
-
+ 
 function drawElement(el){
   const {type:t,x,y}=el;
-  if(t==='breaker')        drawBreaker(x,y);
-  else if(t.startsWith('socket')) drawSocket(x,y,t);
-  else if(t==='light')     drawLight(x,y,false);
-  else if(t==='light_spot')drawLight(x,y,true);
-  else if(t==='fan')       drawFan(x,y);
-  else if(t==='switch1')   drawSw1(x,y);
-  else if(t==='switch5')   drawSw5(x,y);
-  else if(t==='switch6')   drawSw6(x,y);
-  else if(t==='switch7')   drawSw7(x,y);
+  if(t==='breaker')                                      drawBreaker(x,y);
+  else if(t.startsWith('socket'))                        drawSocket(x,y,t);
+  else if(t==='light')                                   drawLight(x,y,false);
+  else if(t==='light_spot')                              drawLight(x,y,true);
+  else if(t==='light_led_strip'||t==='light_emergency'||t==='light_outdoor') drawLightExt(x,y,t);
+  else if(t==='fan')                                     drawFan(x,y);
+  else if(t==='heating_floor'||t==='heating_ir'||t==='ac_unit'||t==='boiler') drawHVAC(x,y,t);
+  else if(t==='switch1')                                 drawSw1(x,y);
+  else if(t==='switch5')                                 drawSw5(x,y);
+  else if(t==='switch6')                                 drawSw6(x,y);
+  else if(t==='switch7')                                 drawSw7(x,y);
+  else if(t==='dimmer'||t==='motion_sensor'||t==='doorbell'||t==='thermostat') drawSwitch(x,y,t);
+  else if(t==='rcd'||t==='surge_protector'||t==='smoke_detector'||t==='electric_meter'||t==='ground_terminal') drawProtection(x,y,t);
 }
-
+ 
+function drawLightExt(x,y,type){
+  const cols={light_led_strip:'#f1c40f',light_emergency:'#c07840',light_outdoor:'#c9a84c'};
+  drawHVB(x,y,cols[type]||'#f1c40f');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;
+  ctx.font='bold 6px Inter';ctx.fillStyle='#111';ctx.textAlign='center';
+  if(type==='light_led_strip'){
+    for(let i=-6;i<=6;i+=4){ctx.beginPath();ctx.moveTo(x+i,y-5);ctx.lineTo(x+i,y+5);ctx.stroke();}
+  } else if(type==='light_emergency'){
+    ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();
+    ctx.fillText('SOS',x,y+3);
+  } else if(type==='light_outdoor'){
+    ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x,y-13);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-4,y-8);ctx.lineTo(x-7,y-13);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+4,y-8);ctx.lineTo(x+7,y-13);ctx.stroke();
+  }
+  ctx.textAlign='left';
+}
+ 
 // ═══════════════════════════════════════════════════
 //  RECOLOR POPUP
 // ═══════════════════════════════════════════════════
@@ -2314,7 +2943,7 @@ const rpop=document.getElementById('recolor-popup');
 function showRPop(c,cx,cy){ recolorTarget=c; rpop.style.left=cx+'px'; rpop.style.top=(cy+10)+'px'; rpop.style.display='block'; }
 function hideRPop(){ rpop.style.display='none'; recolorTarget=null; }
 document.addEventListener('click',e=>{ if(!rpop.contains(e.target)) hideRPop(); });
-
+ 
 // ═══════════════════════════════════════════════════
 //  CABLE INFO POPOVER
 // ═══════════════════════════════════════════════════
@@ -2336,13 +2965,13 @@ function showCableInfoPop(conn, cx, cy){
   cipop.style.display='block';
 }
 function hideCableInfoPop(){ cipop.style.display='none'; }
-
+ 
 function showCableInfoModal(conn){
   // show as permanent in right panel
   const ct=CABLE_TYPES.find(x=>x.id===conn.cableType)||{name:conn.cableType||'?',spec:'',use:'',norm:''};
   document.getElementById('rp-selconn').textContent=ct.name;
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  RIGHT PANEL UPDATE
 // ═══════════════════════════════════════════════════
@@ -2368,7 +2997,7 @@ function updateRPanel(){
   }
   document.getElementById('circuit-list').innerHTML=html;
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  BREAKER PANEL
 // ═══════════════════════════════════════════════════
@@ -2418,7 +3047,7 @@ function changeBkCount(delta){
   breakerSlots=Math.max(4,Math.min(48,breakerSlots+delta));
   renderBreakerGrid();
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  TEST ZAPOJENIA (AI)
 // ═══════════════════════════════════════════════════
@@ -2427,7 +3056,7 @@ async function runTest(){
   openModal('test-modal');
   document.getElementById('test-spinner').style.display='block';
   document.getElementById('test-content').innerHTML='';
-
+ 
   const elDesc=elements.map(e=>`[${TYPE_LABELS[e.type]||e.type}]`).join(', ');
   const connDesc=connections.map(c=>{
     const fe=elements.find(e=>e.id===c.from), te=elements.find(e=>e.id===c.to);
@@ -2435,21 +3064,21 @@ async function runTest(){
     const wc=WIRE_COLORS.find(w=>w.c===c.color)||{l:c.color};
     return `${fe?TYPE_LABELS[fe.type]:'?'} → ${te?TYPE_LABELS[te.type]:'?'} (kábel: ${ct.name}, farba: ${wc.l}, vrstva: ${c.layer==='ceil'?'strop':'stena'})`;
   }).join('\n');
-
+ 
   const bkDesc=breakerData.filter(Boolean).map((b,i)=>`Istič ${i+1}: ${b.amp}A typ ${b.type} – ${b.label}`).join('\n');
-
+ 
   const prompt=`Si expert na elektrickú inštaláciu podľa slovenských noriem STN 33 2000 a STN 34 7401.
-
+ 
 Analyzuj túto schému bytovej elektroinštalácie:
-
+ 
 PRVKY: ${elDesc||'žiadne'}
-
+ 
 PREPOJENIA:
 ${connDesc||'žiadne'}
-
+ 
 ISTICOVÁ SKRINKA:
 ${bkDesc||'nenakonfigurovaná'}
-
+ 
 Skontroluj:
 1. ✅/❌ Každý spotrebič napojený na istič?
 2. ✅/❌ Vypínače správne zapojené ku svetlám (č.1=jedno svetlo, č.5=dve, č.6+č.6=schodisko)?
@@ -2458,9 +3087,9 @@ Skontroluj:
 5. ✅/❌ Vrstva káblov (stena/strop) dáva zmysel?
 6. ✅/❌ Žiadne "slepé" prvky bez káblov?
 7. Celkové hodnotenie a top 3 odporúčania
-
+ 
 Odpovedaj v slovenčine, štruktúrovane, použij ✅ OK, ⚠️ VAROVANIE, ❌ CHYBA.`;
-
+ 
   try{
     const res=await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',headers:{'Content-Type':'application/json'},
@@ -2475,7 +3104,7 @@ Odpovedaj v slovenčine, štruktúrovane, použij ✅ OK, ⚠️ VAROVANIE, ❌ 
     document.getElementById('test-content').innerHTML=`<div class="tr-err">❌ Chyba: ${err.message}</div>`;
   }
 }
-
+ 
 function formatTestResult(text){
   return text.split('\n').map(line=>{
     const l=line.trim(); if(!l) return '<br>';
@@ -2486,7 +3115,7 @@ function formatTestResult(text){
     return `<div class="tr-body">${l}</div>`;
   }).join('');
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  CABLE INFO MODAL (AI detailed descriptions)
 // ═══════════════════════════════════════════════════
@@ -2495,18 +3124,18 @@ async function openCableInfo(){
   openModal('cableinfo-modal');
   document.getElementById('cableinfo-spinner').style.display='block';
   document.getElementById('cableinfo-content').innerHTML='';
-
+ 
   const connDesc=connections.map((c,i)=>{
     const fe=elements.find(e=>e.id===c.from), te=elements.find(e=>e.id===c.to);
     const ct=CABLE_TYPES.find(x=>x.id===c.cableType)||{name:c.cableType||'?',spec:'',use:''};
     const wc=WIRE_COLORS.find(w=>w.c===c.color)||{l:c.color};
     return `Kábel ${i+1}: ${fe?TYPE_LABELS[fe.type]:'?'} → ${te?TYPE_LABELS[te.type]:'?'} | Typ: ${ct.name} (${ct.spec}) | Farba: ${wc.l} | Vrstva: ${c.layer==='ceil'?'strop':'stena'}`;
   }).join('\n');
-
+ 
   const prompt=`Vysvetli podrobne každý kábel v tejto elektrickej schéme. Pre každý kábel popíš: čo spája, prečo sa používa daný typ kábla, čo znamená farba vodiča, a aké je riziko ak by bol zle zapojený. Buď konkrétny a praktický. Odpovedaj v slovenčine.
-
+ 
 ${connDesc}`;
-
+ 
   try{
     const res=await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',headers:{'Content-Type':'application/json'},
@@ -2521,30 +3150,30 @@ ${connDesc}`;
     document.getElementById('cableinfo-content').innerHTML=`<div style="color:var(--red)">❌ Chyba: ${err.message}</div>`;
   }
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  3D VIEW
 // ═══════════════════════════════════════════════════
 let angle3d=0.5, pitch3d=0.4, zoom3d=1, drag3d=null;
-
+ 
 function open3D(){
   openModal('view3d-modal');
   setTimeout(draw3D,100);
 }
-
+ 
 const c3=document.getElementById('view3d-canvas');
 const x3=c3.getContext('2d');
-
+ 
 c3.addEventListener('mousedown',e=>{drag3d={x:e.clientX,y:e.clientY,a:angle3d,p:pitch3d};});
 c3.addEventListener('mousemove',e=>{ if(!drag3d)return; angle3d=drag3d.a+(e.clientX-drag3d.x)*0.008; pitch3d=Math.max(0.1,Math.min(1.2,drag3d.p+(e.clientY-drag3d.y)*0.006)); draw3D(); });
 c3.addEventListener('mouseup',()=>drag3d=null);
 c3.addEventListener('wheel',e=>{ zoom3d=Math.max(0.4,Math.min(2.5,zoom3d-e.deltaY*0.001)); draw3D(); });
-
+ 
 function draw3D(){
   const W=c3.width, H=c3.height;
   x3.clearRect(0,0,W,H);
   x3.fillStyle='#0a0a1a'; x3.fillRect(0,0,W,H);
-
+ 
   // draw grid floor
   x3.strokeStyle='rgba(255,255,255,0.06)'; x3.lineWidth=1;
   for(let i=-5;i<=5;i++){
@@ -2553,10 +3182,10 @@ function draw3D(){
     x3.beginPath();x3.moveTo(p1.x,p1.y);x3.lineTo(p2.x,p2.y);x3.stroke();
     x3.beginPath();x3.moveTo(p3.x,p3.y);x3.lineTo(p4.x,p4.y);x3.stroke();
   }
-
+ 
   const cw=canvas.width||800, ch=canvas.height||600;
   const sx=300/cw, sy=200/ch;
-
+ 
   // Draw connections in 3D
   connections.forEach(c=>{
     const fe=elements.find(e=>e.id===c.from), te=elements.find(e=>e.id===c.to);
@@ -2574,7 +3203,7 @@ function draw3D(){
     });
     x3.stroke(); x3.shadowBlur=0;
   });
-
+ 
   // Draw elements
   elements.forEach(el=>{
     const wx=(el.x-cw/2)*sx, wz=(el.y-ch/2)*sy;
@@ -2589,7 +3218,7 @@ function draw3D(){
     x3.fillText(TYPE_LABELS[el.type]||el.type,pp.x,pp.y+14); x3.textAlign='left';
   });
 }
-
+ 
 function project3d(wx,wy,wz,W,H){
   const ca=Math.cos(angle3d), sa=Math.sin(angle3d);
   const rx=wx*ca-wz*sa, rz=wx*sa+wz*ca;
@@ -2598,12 +3227,12 @@ function project3d(wx,wy,wz,W,H){
   const dist=500*zoom3d, scale=dist/(dist+rz2+300);
   return {x:W/2+rx*scale, y:H/2+ry*scale*0.8};
 }
-
+ 
 // ═══════════════════════════════════════════════════
 //  TUTORIAL
 // ═══════════════════════════════════════════════════
 function openTutorial(){ openModal('tutorial-modal'); }
-
+ 
 // ═══════════════════════════════════════════════════
 //  MODAL HELPERS
 // ═══════════════════════════════════════════════════
@@ -2611,13 +3240,13 @@ function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 // close on overlay click
 document.querySelectorAll('.modal-overlay').forEach(m=>{ m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }); });
-
+ 
 // ═══════════════════════════════════════════════════
 //  STATUS
 // ═══════════════════════════════════════════════════
 function setStatus(msg){ document.getElementById('status-msg').textContent=msg; }
-
-
+ 
+ 
 // ═══════════════════════════════════════════════════
 //  ROOM BUILDER — 2D + 3D
 // ═══════════════════════════════════════════════════
@@ -2634,18 +3263,18 @@ let rbAngle = 0.5, rbPitch = 0.35, rbZoom = 1;
 let rbDrag3d = null;
 let rbMouseDown = false, rbStartPt = null;
 let rbCurrentRoom = null; // points for room polygon draw
-
+ 
 const rbCanvas = document.getElementById('rb-canvas');
 const rbCtx = rbCanvas.getContext('2d');
 const rb3Canvas = document.getElementById('rb-3d-canvas');
 const rb3Ctx = rb3Canvas.getContext('2d');
-
+ 
 function openRoomBuilder(){
   document.getElementById('room-builder').classList.add('open');
   setTimeout(()=>{ rbResizeCanvases(); rbDraw(); }, 60);
 }
 function closeRoomBuilder(){ document.getElementById('room-builder').classList.remove('open'); }
-
+ 
 function rbResizeCanvases(){
   const wrap = document.getElementById('rb-canvas-wrap');
   rbCanvas.width = wrap.clientWidth;
@@ -2654,7 +3283,7 @@ function rbResizeCanvases(){
   rb3Canvas.height = rb3Canvas.parentElement.clientHeight - 30;
   rbDraw();
 }
-
+ 
 function setRbMode(m){
   rbMode = m;
   document.getElementById('rb-mode-2d').classList.toggle('active', m==='2d');
@@ -2664,7 +3293,7 @@ function setRbMode(m){
   if(m==='3d'){ setTimeout(()=>{ rbResizeCanvases(); rbDraw3D(); }, 60); }
   document.getElementById('rb-mode-label').textContent = m==='2d' ? '2D kresba — '+rbToolLabel() : '3D model — ťahaj na rotáciu';
 }
-
+ 
 function setRbTool(t){
   rbTool = t;
   ['wall','door','window','room','erase'].forEach(x=>{ const b=document.getElementById('rb-tool-'+x); if(b) b.classList.toggle('active',x===t); });
@@ -2672,9 +3301,9 @@ function setRbTool(t){
   rbCurrentRoom = null; rbDrawing = null; rbDraw();
 }
 function rbToolLabel(){ return {wall:'Stena',door:'Dvere',window:'Okno',room:'Miestnosť (polygón)',erase:'Guma'}[rbTool]||rbTool; }
-
+ 
 function rbClear(){ if(!confirm('Vymazať celú kresbu?')) return; rbWalls=[]; rbRooms=[]; rbCurrentRoom=null; rbDrawing=null; rbDraw(); }
-
+ 
 function rbUseAsBackground(){
   // export 2D canvas as image and set as background in main app
   const url = rbCanvas.toDataURL('image/png');
@@ -2685,13 +3314,13 @@ function rbUseAsBackground(){
   closeRoomBuilder();
   setStatus('🏠 Kresba miestnosti nastavená ako pôdorys!');
 }
-
+ 
 // Canvas coords helper
 function rbXY(e){ const r=rbCanvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
-
+ 
 // Snap to grid (1 cell = 20px = 40cm)
 function rbSnap(v){ return Math.round(v/20)*20; }
-
+ 
 rbCanvas.addEventListener('mousedown', e=>{
   if(rbMode!=='2d') return;
   const {x,y} = rbXY(e);
@@ -2706,14 +3335,14 @@ rbCanvas.addEventListener('mousedown', e=>{
   }
   rbMouseDown=true; rbStartPt={x:sx,y:sy};
 });
-
+ 
 rbCanvas.addEventListener('dblclick', e=>{
   if(rbTool==='room' && rbCurrentRoom && rbCurrentRoom.length>=3){
     rbRooms.push({pts:[...rbCurrentRoom], color:rbFloorColor, label:'Miestnosť '+(rbRooms.length+1)});
     rbCurrentRoom=null; rbDraw(); return;
   }
 });
-
+ 
 rbCanvas.addEventListener('mousemove', e=>{
   if(rbMode!=='2d') return;
   const {x,y}=rbXY(e);
@@ -2724,7 +3353,7 @@ rbCanvas.addEventListener('mousemove', e=>{
   if(rbCurrentRoom){ rbCurrentRoom.cursorPt={x:sx,y:sy}; }
   rbDraw(); rbUpdateInfo(sx,sy);
 });
-
+ 
 rbCanvas.addEventListener('mouseup', e=>{
   if(!rbMouseDown || !rbStartPt) return;
   rbMouseDown=false;
@@ -2736,7 +3365,7 @@ rbCanvas.addEventListener('mouseup', e=>{
   }
   rbDrawing=null; rbStartPt=null; rbDraw();
 });
-
+ 
 function rbEraseAt(x,y){
   rbWalls = rbWalls.filter(w=>{
     const d = distSeg(x,y,{x:w.x1,y:w.y1},{x:w.x2,y:w.y2});
@@ -2748,7 +3377,7 @@ function rbEraseAt(x,y){
     return Math.hypot(cx-x,cy-y)>20;
   });
 }
-
+ 
 function rbUpdateInfo(x,y){
   const px2cm=2;
   document.getElementById('rb-info').innerHTML=
@@ -2756,7 +3385,7 @@ function rbUpdateInfo(x,y){
      <div>Steny: ${rbWalls.length}</div>
      <div>Miestnosti: ${rbRooms.length}</div>`;
 }
-
+ 
 // ── 2D DRAW ─────────────────────────────────────────
 function rbDraw(){
   const W=rbCanvas.width, H=rbCanvas.height;
@@ -2807,7 +3436,7 @@ function rbDraw(){
   rbCtx.fillText('2 m',60,H-14); rbCtx.textAlign='left';
   if(rbMode==='3d') rbDraw3D();
 }
-
+ 
 function rbDrawWall2D(w, preview){
   const colors={wall:rbWallColor,door:'#c07840',window:'#5a9ec4',erase:'#c05050'};
   const col=colors[w.type]||rbWallColor;
@@ -2829,13 +3458,13 @@ function rbDrawWall2D(w, preview){
   }
   rbCtx.restore();
 }
-
+ 
 // ── 3D DRAW ─────────────────────────────────────────
 rb3Canvas.addEventListener('mousedown',e=>{ rbDrag3d={x:e.clientX,y:e.clientY,a:rbAngle,p:rbPitch}; rb3Canvas.style.cursor='grabbing'; });
 rb3Canvas.addEventListener('mousemove',e=>{ if(!rbDrag3d) return; rbAngle=rbDrag3d.a+(e.clientX-rbDrag3d.x)*.008; rbPitch=Math.max(.05,Math.min(1.3,rbDrag3d.p+(e.clientY-rbDrag3d.y)*.006)); rbDraw3D(); });
 rb3Canvas.addEventListener('mouseup',()=>{ rbDrag3d=null; rb3Canvas.style.cursor='grab'; });
 rb3Canvas.addEventListener('wheel',e=>{ rbZoom=Math.max(.3,Math.min(3,rbZoom-e.deltaY*.001)); rbDraw3D(); });
-
+ 
 function rbProject(wx,wy,wz,W,H){
   const ca=Math.cos(rbAngle),sa=Math.sin(rbAngle);
   const rx=wx*ca-wz*sa, rz=wx*sa+wz*ca;
@@ -2844,7 +3473,7 @@ function rbProject(wx,wy,wz,W,H){
   const d=500*rbZoom, sc=d/(d+rz2+300);
   return {x:W/2+rx*sc, y:H/2+ry*sc*.8};
 }
-
+ 
 function rbDraw3D(){
   const W=rb3Canvas.width||380, H=rb3Canvas.height||340;
   rb3Ctx.clearRect(0,0,W,H);
@@ -2893,9 +3522,75 @@ function rbDraw3D(){
     rb3Ctx.beginPath(); rb3Ctx.moveTo(pts[2].x,pts[2].y); rb3Ctx.lineTo(pts[3].x,pts[3].y); rb3Ctx.stroke();
   });
 }
-
+ 
 window.addEventListener('resize', ()=>{ if(document.getElementById('room-builder').classList.contains('open')) rbResizeCanvases(); });
-
+ 
+ 
+// ═══════════════════════════════════════════════════
+//  THEME (LIGHT / DARK)
+// ═══════════════════════════════════════════════════
+const THEME_KEY = 'elektro_theme_v1';
+let currentTheme = 'dark';
+ 
+function initTheme(){
+  const saved = localStorage.getItem(THEME_KEY) || 'dark';
+  applyTheme(saved, false);
+}
+ 
+function toggleTheme(){
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+}
+ 
+function applyTheme(theme, save){
+  currentTheme = theme;
+  document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : '');
+  const icon  = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if(icon)  icon.textContent  = theme === 'light' ? '☀️' : '🌙';
+  if(label) label.textContent = theme === 'light' ? 'Svetlý' : 'Tmavý';
+  if(save) localStorage.setItem(THEME_KEY, theme);
+  // Redraw canvas with correct background
+  if(typeof drawScene === 'function') drawScene();
+}
+ 
+ 
+// ═══════════════════════════════════════════════════
+//  VIEWPORT UTILITIES
+// ═══════════════════════════════════════════════════
+function zoomBy(factor){
+  const cx=canvas.width/2, cy=canvas.height/2;
+  const newScale=Math.max(0.1,Math.min(10,vp.scale*factor));
+  vp.x=cx-(cx-vp.x)*(newScale/vp.scale);
+  vp.y=cy-(cy-vp.y)*(newScale/vp.scale);
+  vp.scale=newScale;
+  document.getElementById('sb-zoom').textContent=Math.round(vp.scale*100)+'%';
+  drawScene();
+}
+function resetVP(){ vp={x:0,y:0,scale:1}; document.getElementById('sb-zoom').textContent='100%'; drawScene(); }
+function fitAll(){
+  if(!elements.length){ resetVP(); return; }
+  const xs=elements.map(e=>e.x), ys=elements.map(e=>e.y);
+  const mx=Math.min(...xs)-40, my=Math.min(...ys)-40;
+  const mw=Math.max(...xs)-mx+80, mh=Math.max(...ys)-my+80;
+  const sc=Math.min(canvas.width/mw,canvas.height/mh,2);
+  vp.scale=sc; vp.x=-mx*sc+(canvas.width-mw*sc)/2; vp.y=-my*sc+(canvas.height-mh*sc)/2;
+  document.getElementById('sb-zoom').textContent=Math.round(vp.scale*100)+'%';
+  drawScene();
+}
+ 
+// Apply cable style to selected connections
+function applyStyleToSelected(){
+  if(!selectedIds.size) return;
+  saveHistory();
+  connections.forEach(c=>{
+    if(selectedIds.has(c.id)){
+      c.color=selectedColor; c.width=selectedCableWidth;
+      c.glow=selectedCableGlow; c.dash=selectedCableDash; c.round=selectedCableRound;
+    }
+  });
+  drawScene();
+}
+ 
 </script>
 </body>
 </html>
